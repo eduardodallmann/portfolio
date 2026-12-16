@@ -6,8 +6,8 @@
   "dependencies": {
     "react": "^19.2.0",
     "react-dom": "^19.2.0",
-    "@portfolio/ui-react": "*",
-    "@portfolio/contracts": "*"
+    "@portfolio/ui-react": "workspace:*",
+    "@portfolio/contracts": "workspace:*"
   },
   "devDependencies": {
     "@types/react": "^19.2.0",

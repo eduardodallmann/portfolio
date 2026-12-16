@@ -4,11 +4,11 @@ Portfólio frontend e fullstack com dois projetos interativos. O orquestrador ca
 
 ## Rodar localmente
 
-Use Node.js 24 (versão indicada em `.nvmrc`) e npm. Na raiz do repositório, execute
+Use Node.js 24 (versão indicada em `.nvmrc`) e pnpm 12.26.0. Na raiz do repositório, execute
 
 ```bash
-npm ci
-npm run dev
+pnpm install --frozen-lockfile
+pnpm dev
 ```
 
 Abra [o portfólio](http://localhost:3000) e escolha um projeto. Os microfronts também abrem individualmente.
@@ -26,10 +26,10 @@ Para usar outra porta local, defina a variável `API_PORT` ao iniciar o workspac
 
 | Comando na raiz | Resultado |
 | --- | --- |
-| `npm run dev` | Inicia os quatro serviços em paralelo |
-| `npm run typecheck` | Verifica TypeScript e os templates Angular |
-| `npm run build` | Gera um diretório `dist/` por aplicação |
-| `npm run dev -w @portfolio/loader-balance` | Inicia apenas o remote React |
+| `pnpm dev` | Inicia os quatro serviços em paralelo |
+| `pnpm typecheck` | Verifica TypeScript e os templates Angular |
+| `pnpm build` | Gera um diretório `dist/` por aplicação |
+| `pnpm --filter @portfolio/loader-balance dev` | Inicia apenas o remote React |
 
 ## Desenvolvimento
 

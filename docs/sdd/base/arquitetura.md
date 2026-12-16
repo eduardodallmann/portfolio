@@ -1,6 +1,6 @@
 # Arquitetura
 
-O npm resolve os quatro aplicativos e os pacotes internos como workspaces. Cada frontend tem sua própria entrada HTML, servidor Vite e build. O plugin Angular do Analog compila os componentes e templates do remote e do adaptador Angular.
+O pnpm descobre os quatro aplicativos e os pacotes internos pelos padrões em `pnpm-workspace.yaml`. As dependências internas usam `workspace:*` e o workspace compartilha um único `pnpm-lock.yaml`. Cada frontend tem sua própria entrada HTML, servidor Vite e build. O plugin Angular do Analog compila os componentes e templates do remote e do adaptador Angular.
 
 O orquestrador importa `balance/mount` e `transfers/mount` sob demanda. Cada servidor remoto publica `/remoteEntry.js`. O contrato `Mount` em `packages/contracts` recebe um elemento do DOM e resolve uma função de desmontagem. Cada remote cria sua própria raiz React ou aplicação Angular. A entrada individual usa a mesma montagem da entrada federada.
 
