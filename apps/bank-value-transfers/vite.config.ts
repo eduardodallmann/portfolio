@@ -1,0 +1,20 @@
+import { defineConfig } from 'vite'
+import angular from '@analogjs/vite-plugin-angular'
+import { federation } from '@module-federation/vite'
+import { localServer } from '../../tooling/vite'
+
+export default defineConfig({
+  base: 'http://localhost:5000/',
+  plugins: [
+    angular({ tsconfig: './tsconfig.json' }),
+    federation({
+      name: 'transfers',
+      filename: 'remoteEntry.js',
+      exposes: { './mount': './src/mount.ts' },
+      dts: false,
+    }),
+  ],
+  server: localServer(5000),
+  preview: localServer(5000),
+  build: { target: 'esnext' },
+})

@@ -1,0 +1,14 @@
+# Especificações do portfólio
+
+O SDD descreve o comportamento vigente. Para uma mudança, leia a especificação proprietária, identifique consumidores, implemente e atualize os documentos afetados na mesma entrega. O pedido de implementação inicia esse trabalho diretamente. Registre decisões arquiteturais relevantes em ADRs e mantenha o histórico das entregas no Git.
+
+| Escopo alterado | Documento proprietário |
+| --- | --- |
+| Estrutura, componentes e integração | [Arquitetura](base/arquitetura.md) |
+| Inicialização e comandos | [Operação local](../../README.md) |
+| Decisão sobre fronteiras entre frameworks | [ADR 0001](adr/0001-federacao.md) |
+| Jornada entre perfil e projetos | [Explorar portfólio](flows/explorar-portfolio.md) |
+| Respostas HTTP | [Endpoints da API](../../apps/api/docs/sdd/endpoints/consultas.md) |
+| Estado e apresentação de cada tela | [Orquestrador](../../apps/orchestrator/docs/sdd/routes/inicio.md), [distribuição](../../apps/loader-balance/docs/sdd/routes/inicio.md) e [transferências](../../apps/bank-value-transfers/docs/sdd/routes/inicio.md) |
+
+Ao alterar uma resposta, revise o tipo em `packages/contracts`, o endpoint e a tela consumidora. Ao alterar uma interação entre aplicações, revise também a jornada. Para validar, use os comandos da raiz e os cenários do fluxo.

@@ -1,0 +1,13 @@
+{
+  "name": "@portfolio/ui-angular",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": "./src/index.ts",
+  "dependencies": {
+    "@portfolio/ui": "*"
+  },
+  "peerDependencies": {
+    "@angular/core": "^21"
+  }
+}

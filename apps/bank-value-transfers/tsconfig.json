@@ -1,0 +1,29 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "noEmit": false,
+    "types": [
+      "vite/client",
+      "node"
+    ],
+    "experimentalDecorators": true,
+    "useDefineForClassFields": false,
+    "paths": {
+      "@portfolio/ui-angular": [
+        "../../packages/ui-angular/src/index.ts"
+      ],
+      "@portfolio/ui": [
+        "../../packages/ui/src/index.ts"
+      ]
+    }
+  },
+  "include": [
+    "src",
+    "vite.config.ts",
+    "../../packages/ui-angular/src",
+    "../../packages/ui/src"
+  ],
+  "angularCompilerOptions": {
+    "strictTemplates": true
+  }
+}

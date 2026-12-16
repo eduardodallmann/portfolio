@@ -1,0 +1,6 @@
+declare module 'balance/mount' {
+  export const mount: import('@portfolio/contracts').Mount
+}
+declare module 'transfers/mount' {
+  export const mount: import('@portfolio/contracts').Mount
+}

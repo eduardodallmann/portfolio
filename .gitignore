@@ -1,0 +1,9 @@
+node_modules/
+dist/
+.angular/
+.vite/
+.DS_Store
+.env*
+!.env.example
+*.tsbuildinfo
+.__mf__temp*/
