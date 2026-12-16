@@ -18,9 +18,9 @@ Abra [o portfólio](http://localhost:3000) e escolha um projeto. Os microfronts 
 | orchestrator | http://localhost:3000 | Perfil e seleção das demonstrações em React |
 | loader-balance | http://localhost:4000 | Distribuição de tráfego em React |
 | bank-value-transfers | http://localhost:5000 | Transferências em Angular |
-| api | http://localhost:8000/api/profile | Dados JSON dos três fronts |
+| api | http://localhost:9000/api/profile | Dados JSON dos três fronts |
 
-Se a porta 8000 estiver ocupada, use `API_PORT=18000 npm run dev`. O Nest e os proxies dos três servidores Vite leem a mesma variável. As entradas federadas usam as portas fixas indicadas na tabela e o hostname `localhost`.
+Para usar outra porta local, defina a variável `API_PORT` ao iniciar o workspace. O Nest e os proxies dos três servidores Vite leem a mesma variável. As entradas federadas usam as portas fixas indicadas na tabela e o hostname `localhost`.
 
 ## Comandos
 

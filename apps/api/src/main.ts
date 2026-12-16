@@ -52,7 +52,7 @@ class PortfolioModule {}
 
 async function bootstrap() {
   const app = await NestFactory.create(PortfolioModule)
-  await app.listen(Number(process.env.API_PORT ?? 8000), '127.0.0.1')
+  await app.listen(Number(process.env.API_PORT ?? 9000), '127.0.0.1')
 }
 
 void bootstrap()
