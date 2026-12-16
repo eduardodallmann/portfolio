@@ -4,7 +4,7 @@ Portfólio frontend e fullstack com dois projetos interativos. O orquestrador ca
 
 ## Rodar localmente
 
-Use Node.js 24 (versão indicada em `.nvmrc`) e pnpm 12.26.0. Na raiz do repositório, execute
+Use a versão de Node.js indicada em `.nvmrc` e a versão de pnpm indicada em `package.json#packageManager`. Na raiz do repositório, execute
 
 ```bash
 pnpm install --frozen-lockfile

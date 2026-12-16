@@ -2,9 +2,16 @@ packages:
   - apps/*
   - packages/*
 
+strictPeerDependencies: true
+
 allowBuilds:
   '@nestjs/core': false
   '@parcel/watcher': true
   esbuild: true
   lmdb: true
   msgpackr-extract: true
+
+# The 0.158.0 WASM binding pins alpha.6, outside its own runtime's peer range.
+overrides:
+  '@oxc-parser/binding-wasm32-wasi@0.158.0>@emnapi/core': 2.0.0-beta.3
+  '@oxc-parser/binding-wasm32-wasi@0.158.0>@emnapi/runtime': 2.0.0-beta.3

@@ -8,6 +8,6 @@
     "@portfolio/ui": "workspace:*"
   },
   "peerDependencies": {
-    "@angular/core": "^21"
+    "@angular/core": "^22"
   }
 }
