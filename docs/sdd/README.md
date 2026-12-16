@@ -5,6 +5,7 @@ O SDD descreve o comportamento vigente. Para uma mudança, leia a especificaçã
 | Escopo alterado | Documento proprietário |
 | --- | --- |
 | Estrutura, componentes e integração | [Arquitetura](base/arquitetura.md) |
+| Fontes oficiais de Vite, Angular, React e NestJS | [Índices `llms.txt`](base/fontes-oficiais.md) |
 | Inicialização e comandos | [Operação local](../../README.md) |
 | Decisão sobre fronteiras entre frameworks | [ADR 0001](adr/0001-federacao.md) |
 | Jornada entre perfil e projetos | [Explorar portfólio](flows/explorar-portfolio.md) |
