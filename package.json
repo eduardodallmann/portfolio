@@ -6,11 +6,12 @@
     "node": "^26.0.0"
   },
   "scripts": {
-    "dev": "pnpm --filter \"./apps/*\" --parallel run dev",
+    "dev": "node tooling/free-dev-ports.mjs && pnpm --filter \"./apps/*\" --parallel run dev",
     "build": "pnpm -r run build",
     "typecheck": "pnpm -r run typecheck"
   },
   "devDependencies": {
+    "kill-port-process": "^5.0.0",
     "typescript": "~6.0.3"
   },
   "packageManager": "pnpm@12.29.0"

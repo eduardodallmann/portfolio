@@ -20,13 +20,15 @@ Abra [o portfólio](http://localhost:3000) e escolha um projeto. Os microfronts 
 | bank-value-transfers | http://localhost:5000 | Transferências em Angular |
 | api | http://localhost:9000/api/profile | Dados JSON dos três fronts |
 
-Para usar outra porta local, defina a variável `API_PORT` ao iniciar o workspace. O Nest e os proxies dos três servidores Vite leem a mesma variável. As entradas federadas usam as portas fixas indicadas na tabela e o hostname `localhost`.
+Ao rodar `pnpm dev` na raiz, o workspace encerra os processos que estiverem escutando nas quatro portas antes de iniciar os serviços. Isso inclui processos de outros projetos. A execução individual com `pnpm --filter` deixa o gerenciamento da porta com a aplicação.
+
+Para usar outra porta local, defina a variável `API_PORT` ao iniciar o workspace. A limpeza, o Nest e os proxies do Vite usam o valor de `API_PORT` (por exemplo, `API_PORT=18000 pnpm dev`). As entradas federadas usam as portas fixas indicadas na tabela e o hostname `localhost`.
 
 ## Comandos
 
 | Comando na raiz | Resultado |
 | --- | --- |
-| `pnpm dev` | Inicia os quatro serviços em paralelo |
+| `pnpm dev` | Libera as portas e inicia os quatro serviços em paralelo |
 | `pnpm typecheck` | Verifica TypeScript e os templates Angular |
 | `pnpm build` | Gera um diretório `dist/` por aplicação |
 | `pnpm --filter @portfolio/loader-balance dev` | Inicia apenas o remote React |
