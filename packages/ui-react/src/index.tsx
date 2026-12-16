@@ -1,4 +1,5 @@
 import '@portfolio/ui'
+import type { IconName } from '@portfolio/ui'
 import { createElement, type ReactNode } from 'react'
 
 export function Metric({
@@ -14,4 +15,44 @@ export function Metric({
     <span slot="label">{label}</span>,
     children,
   )
+}
+
+export function Tag({ children }: { children: ReactNode }) {
+  return createElement('portfolio-tag', null, children)
+}
+
+export function Card({
+  children,
+  className,
+}: {
+  children: ReactNode
+  className?: string
+}) {
+  return createElement('portfolio-card', { className }, children)
+}
+
+export function Icon({ name }: { name: IconName }) {
+  return createElement('portfolio-icon', { name, 'aria-hidden': true })
+}
+
+export function SectionHeading({
+  label,
+  title,
+  accent,
+}: {
+  label: string
+  title: string
+  accent: string
+}) {
+  return createElement(
+    'portfolio-section-heading',
+    null,
+    <span slot="label">{label}</span>,
+    title,
+    <span slot="accent">{accent}</span>,
+  )
+}
+
+export function Brand({ href }: { href: string }) {
+  return createElement('portfolio-brand', { href })
 }

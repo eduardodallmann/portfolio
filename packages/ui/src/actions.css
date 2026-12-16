@@ -1,0 +1,42 @@
+.pf-action {
+  display: inline-flex;
+  text-decoration: none;
+  font-family: inherit;
+  cursor: pointer;
+  justify-content: center;
+  align-items: center;
+  gap: 13px;
+  border-radius: 8px;
+  padding: 14px 22px;
+  border: 1px solid transparent;
+  font-weight: 700;
+  font-size: 14px;
+  transition:
+    transform 0.15s,
+    background 0.15s;
+}
+.pf-action:hover {
+  transform: translateY(-2px);
+}
+.pf-action-primary {
+  background: var(--lime, #c1f765);
+  color: #161a11;
+}
+.pf-action-primary:hover {
+  background: #d1ff8c;
+}
+.pf-action-secondary {
+  background: #1a1c18;
+  border-color: #494c44;
+}
+.pf-action-secondary {
+  color: #f4f5ee;
+}
+.pf-action-secondary:hover {
+  background: #2a2d24;
+}
+@media (prefers-reduced-motion: reduce) {
+  .pf-action {
+    transition: none;
+  }
+}

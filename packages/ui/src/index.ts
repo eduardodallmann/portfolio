@@ -17,3 +17,5 @@ export class PortfolioMetric extends HTMLElement {
 if (!customElements.get('portfolio-metric')) {
   customElements.define('portfolio-metric', PortfolioMetric)
 }
+
+export * from './elements'

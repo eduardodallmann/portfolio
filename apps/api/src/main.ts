@@ -9,9 +9,9 @@ class PortfolioController {
   profile(): Profile {
     return {
       name: 'Eduardo Dallmann',
-      role: 'Desenvolvedor frontend & fullstack',
+      role: 'Desenvolvedor Fullstack',
       introduction:
-        'Interfaces, serviços e experimentos que mostram como construo software de ponta a ponta.',
+        'Construo interfaces e aplicações web que unem design, performance e uma boa experiência de uso.',
     }
   }
 

@@ -15,3 +15,15 @@ As telas consultam caminhos relativos sob `/api`. O servidor Vite da página abe
 | `@portfolio/ui-angular` | Importe `MetricComponent` no componente standalone e use `<pf-metric label="Transferências">2</pf-metric>`. |
 
 O registro do elemento é idempotente para que os dois bundles convivam na mesma janela. Formatação numérica e regras de domínio pertencem ao consumidor.
+
+O mesmo registro idempotente expõe os componentes do portfólio. Os cartões recebem conteúdo arbitrário no slot padrão, preservando os links e botões nativos de cada consumidor.
+
+| Uso | Web Component | React | Angular |
+| --- | --- | --- | --- |
+| Marca com link para o início | `portfolio-brand` com atributo `href` | `Brand` | `BrandComponent` / `pf-brand` |
+| Cartão | `portfolio-card` | `Card` | `CardComponent` / `pf-card` |
+| Marcador de tecnologia | `portfolio-tag` | `Tag` | `TagComponent` / `pf-tag` |
+| Ícone decorativo | `portfolio-icon` com atributo `name` | `Icon` | `IconComponent` / `pf-icon` |
+| Título de seção | `portfolio-section-heading` com slots `label`, padrão e `accent` | `SectionHeading` | `SectionHeadingComponent` / `pf-section-heading` |
+
+Os adaptadores de título recebem `label`, `title` e `accent`. O componente base fornece o título semântico de nível dois. O tipo `IconName` lista os nomes de ícones disponíveis. Ações nativas podem importar `@portfolio/ui/actions.css` e usar `pf-action` com as variantes `pf-action-primary` e `pf-action-secondary`. Cores, espaçamento e bordas dos cartões aceitam personalização pelas propriedades CSS `--card-bg`, `--card-padding`, `--card-border` e `--card-radius`.

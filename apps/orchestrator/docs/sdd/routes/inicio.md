@@ -1,5 +1,15 @@
 # Página inicial do portfólio
 
-A rota `/` consulta o perfil e mantém um seletor de projetos. Durante a leitura do perfil, exibe uma apresentação provisória. Em falha, informa a indisponibilidade do perfil. O primeiro painel é Loader Balance.
+A rota `/` apresenta Eduardo Dallmann em uma página em português. O cabeçalho navega pelas âncoras Início, Sobre, Experiência e Projetos, indica a seção atual e oferece contato por e-mail no rodapé. Em telas pequenas, o botão de menu expõe as mesmas âncoras.
 
-Selecionar outro projeto desmonta a instância anterior e inicia o import federado. O painel indica conexão durante a montagem e mostra uma mensagem se a importação ou montagem falhar. O visitante pode selecionar outro projeto. A seção de projetos é acessível pela âncora no topo.
+A abertura consulta `GET /api/profile` para nome, atuação e introdução. Durante a leitura usa o nome e a atuação provisórios e informa o carregamento na introdução. Se a leitura falhar, a introdução informa a indisponibilidade e as demais seções continuam acessíveis. As ações Ver projetos e Baixar CV levam à seção de demonstrações e ao PDF local, respectivamente.
+
+Os cartões de experiência e projeto, os marcadores de tecnologia, os títulos de seção, os ícones e os estilos de ação usam a biblioteca compartilhada. A faixa de tecnologias, o retrato e as ilustrações dos projetos pertencem à composição do portfólio.
+
+Em Projetos, os cartões identificam Loader Balance (React) e Bank Value Transfers (Angular). O painel abaixo começa com Loader Balance. Ver demonstração leva o foco e a rolagem ao painel. Trocar a seleção desmonta a instância anterior e inicia o import federado. O painel indica conexão durante a montagem e mostra uma mensagem se a importação ou montagem falhar. Os dois cartões continuam disponíveis.
+
+## Conteúdo provisório
+
+Formação, experiências e contato são exemplos em `apps/orchestrator/src/main.tsx`. O currículo de uma página fica em `apps/orchestrator/public/eduardo-dallmann-cv.pdf` e deve acompanhar mudanças nesses dados. O retrato ilustrativo em `apps/orchestrator/public/assets/retrato.webp` pode ser substituído por uma foto real com fundo transparente.
+
+O retrato foi criado na ferramenta integrada ImageGen com o prompt “Retrato editorial fotográfico em preto e branco de um desenvolvedor fictício de cerca de 30 anos, cabelo escuro ondulado, barba curta, camiseta preta lisa, sorriso natural e braços cruzados. Enquadramento vertical da cabeça ao quadril, corpo ligeiramente de lado, olhando para a câmera, luz de estúdio suave, textura realista. Figura inteira dentro do quadro, fundo transparente, sem texto ou adereços.”
