@@ -8,6 +8,15 @@ Use o `llms.txt` da tecnologia afetada para localizar o guia ou a referência de
 | Angular | Templates, signals, ciclo de vida de `bank-value-transfers` e projeção de conteúdo em `ui-angular`. | [Angular 22.3](https://raw.githubusercontent.com/angular/angular/22.3.x/adev/src/llms.txt) |
 | React | Efeitos no orquestrador, montagem e desmontagem de `loader-balance` e composição em `ui-react`. | [React](https://react.dev/llms.txt) |
 | NestJS | Inicialização da API, módulos e rotas HTTP do controlador. | [NestJS](https://docs.nestjs.com/llms.txt) |
+| Vercel | Projetos do monorepo, build estático, função NestJS e encaminhamento de `/api`. | [Vercel](https://vercel.com/llms.txt) |
+
+## Deploy na Vercel
+
+Configure um projeto por unidade de deploy e selecione a raiz de cada projeto. O build que usa pacotes compartilhados precisa ter acesso aos arquivos do workspace fora da raiz da aplicação. [Monorepos na Vercel](https://vercel.com/docs/monorepos)
+
+O projeto estático publica o diretório indicado por `outputDirectory`. Uma regra de `rewrites` encaminha as consultas para a origem da API preservando o endereço visto pelo navegador. [Configuração do projeto](https://vercel.com/docs/project-configuration/vercel-json) · [Rewrites](https://vercel.com/docs/routing/rewrites)
+
+O preset NestJS reconhece `src/main.ts` e reúne os controladores em uma Vercel Function. Confira a versão de Node.js do projeto e use o gerenciador indicado pelo workspace. A CLI consultada foi a 69.4.0 (`vercel --version`). [NestJS na Vercel](https://vercel.com/docs/frameworks/backend/nestjs) · [Versões de Node.js](https://vercel.com/docs/functions/runtimes/node-js/node-js-versions) · [Gerenciadores de pacotes](https://vercel.com/docs/package-managers)
 
 ## Consulta por versão
 

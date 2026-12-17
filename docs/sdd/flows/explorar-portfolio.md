@@ -12,4 +12,6 @@ Com os quatro serviços ativos, o visitante abre a página inicial. O orquestrad
 6. Use Vamos conversar para chegar ao contato. O endereço abre o cliente de e-mail e Voltar ao início retorna à apresentação.
 7. Se uma consulta falhar, a tela afetada mostra a indisponibilidade. Se um remote falhar ao carregar, os cartões continuam disponíveis. Com os serviços restabelecidos, recarregar a página inicia as consultas novamente.
 
+Em produção, comece em [dallmann.vercel.app](https://dallmann.vercel.app). No passo 5, abra [/loader-balance/](https://dallmann.vercel.app/loader-balance/) e [/bank-value-transfers/](https://dallmann.vercel.app/bank-value-transfers/). Em cada tela, as consultas a `/api` usam a origem do front.
+
 O roteiro usa dados em memória e pode ser repetido sem operações de escrita.

@@ -31,7 +31,21 @@ Para usar outra porta local, defina a variável `API_PORT` ao iniciar o workspac
 | `pnpm dev` | Libera as portas e inicia os quatro serviços em paralelo |
 | `pnpm typecheck` | Verifica TypeScript e os templates Angular |
 | `pnpm build` | Gera um diretório `dist/` por aplicação |
+| `pnpm build:front` | Gera o `dist/` da raiz com o portfólio e as duas demonstrações |
 | `pnpm --filter @portfolio/loader-balance dev` | Inicia apenas o remote React |
+
+## Deploy na Vercel
+
+Os dois projetos estão conectados ao repositório GitHub `eduardodallmann/portfolio`. Um push ou merge em `main` aciona a publicação automática. Cada projeto promove seu próprio build ao domínio de produção quando ele fica pronto. [Integração da Vercel com GitHub](https://vercel.com/docs/git/vercel-for-github)
+
+| Projeto | Root Directory | Build e produção |
+| --- | --- | --- |
+| `dallmann` | Raiz do repositório | `pnpm build:front` publica o diretório `dist/` em [dallmann.vercel.app](https://dallmann.vercel.app). |
+| `portfolio-api` | `apps/api` | O preset NestJS usa `src/main.ts` e serve os endpoints em [dallmann-portfolio-api.vercel.app](https://dallmann-portfolio-api.vercel.app/api/profile). |
+
+Os projetos usam Node.js 26.x. O Corepack está habilitado em Production e Preview (`ENABLE_EXPERIMENTAL_COREPACK=1`) para usar o pnpm de `package.json`. A API inclui os arquivos do workspace externos ao seu Root Directory para resolver o lockfile e os pacotes locais.
+
+O [vercel.json da raiz](vercel.json) define o build estático e encaminha `/api/*` ao domínio de produção da API, inclusive em previews do front. O [vercel.json da API](apps/api/vercel.json) seleciona o preset NestJS. Para verificar uma publicação, abra o perfil e alterne entre os dois projetos conforme o [roteiro de navegação](docs/sdd/flows/explorar-portfolio.md).
 
 ## Desenvolvimento
 

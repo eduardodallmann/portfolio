@@ -1,3 +1,8 @@
+export function remoteBase(mode: string, app: 'loader-balance' | 'bank-value-transfers') {
+  if (mode === 'portfolio') return `/${app}/`
+  return app === 'loader-balance' ? 'http://localhost:4000/' : 'http://localhost:5000/'
+}
+
 export function localServer(port: number) {
   return {
     port,

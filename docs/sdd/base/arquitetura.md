@@ -6,6 +6,12 @@ O orquestrador importa `balance/mount` e `transfers/mount` sob demanda. Cada ser
 
 As telas consultam caminhos relativos sob `/api`. O servidor Vite da página aberta encaminha a consulta ao NestJS. No orquestrador, inclusive as consultas dos remotes passam pelo proxy da porta 3000. Os contratos TypeScript são compartilhados em tempo de compilação.
 
+## Produção
+
+O build de deploy reúne as três entradas HTML em um único `dist/` na raiz. O orquestrador ocupa `/`. Os remotes ocupam `/loader-balance/` e `/bank-value-transfers/`, cada um com seu `remoteEntry.js`, seus chunks e sua página individual. No modo Vite `portfolio`, o host e os remotes usam caminhos relativos à raiz do mesmo domínio. A federação mantém o contrato de montagem e desmontagem.
+
+A Vercel serve esse diretório estático e encaminha `/api/*` ao projeto NestJS independente, preservando o caminho. As telas usam os mesmos contratos e URLs de consulta em desenvolvimento e produção. Os nomes dos projetos, domínios e configurações de build estão no [guia de deploy](../../../README.md#deploy-na-vercel).
+
 ## Componentes
 
 | Pacote | Interface pública |
