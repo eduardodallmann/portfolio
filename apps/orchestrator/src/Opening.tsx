@@ -7,6 +7,48 @@ import './opening.css'
 
 const sceneQuery = '(width > 670px) and (prefers-reduced-motion: no-preference)'
 
+function localTime(now: Date) {
+  return now.toLocaleTimeString('pt-BR', {
+    hour: '2-digit',
+    minute: '2-digit',
+    hourCycle: 'h23',
+  })
+}
+
+function PhoneStatus() {
+  const [time, setTime] = useState(() => localTime(new Date()))
+
+  useEffect(() => {
+    let timer: number
+    function sync() {
+      window.clearTimeout(timer)
+      if (document.hidden) return
+      const now = new Date()
+      setTime(localTime(now))
+      timer = window.setTimeout(sync, 60_000 - (now.getTime() % 60_000))
+    }
+    sync()
+    document.addEventListener('visibilitychange', sync)
+    return () => {
+      window.clearTimeout(timer)
+      document.removeEventListener('visibilitychange', sync)
+    }
+  }, [])
+
+  return (
+    <div className="phone-status">
+      <time dateTime={time}>{time}</time>
+      <i className="phone-camera" />
+      <svg className="phone-indicators" viewBox="0 0 64 16" aria-hidden="true">
+        <path d="M0 11h4v5H0z M7 8h4v8H7z M14 4h4v12h-4z M21 0h4v16h-4z" />
+        <rect x="34" y="1" width="26" height="14" rx="3" />
+        <rect x="54" y="4" width="3" height="8" rx="1" fill="var(--ink)" />
+        <rect x="61" y="5" width="3" height="6" rx="1" />
+      </svg>
+    </div>
+  )
+}
+
 export function Opening() {
   const [profile, setProfile] = useState<Profile>()
   const [failed, setFailed] = useState(false)
@@ -136,7 +178,7 @@ export function Opening() {
           {framed && (
             <div className="browser-bar" aria-hidden="true">
               <span className="window-lights"><i /><i /><i /></span>
-              <span className="address"><i />dallmann.vercel.app</span>
+              <span className="address">dallmann.vercel.app</span>
             </div>
           )}
           <div className="device-content">
@@ -148,11 +190,7 @@ export function Opening() {
           <>
             <div className="phone-device" ref={phone} inert aria-hidden="true">
               <div className="phone-glass">
-                <div className="phone-status">
-                  <span>9:41</span>
-                  <i className="phone-camera" />
-                  <span className="phone-indicators"><i /><b /></span>
-                </div>
+                <PhoneStatus />
                 <Navigation preview />
                 <Hero profile={profile} failed={failed} />
                 <div className="home-indicator" />

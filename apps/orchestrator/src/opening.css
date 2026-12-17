@@ -69,32 +69,12 @@
 .window-lights i:nth-child(2) { background: #e8bf6b; }
 .window-lights i:last-child { background: #a4c679; }
 .address {
-  display: flex;
-  align-items: center;
-  gap: 10px;
   border: 1px solid #44483f;
   border-radius: 7px;
   background: #181b16;
   padding: 6px 26px;
   color: #d4d8ca;
   font: 13px var(--mono);
-}
-.address i {
-  position: relative;
-  width: 8px;
-  height: 6px;
-  border-radius: 1px;
-  background: #b5bfa9;
-}
-.address i::before {
-  content: '';
-  position: absolute;
-  left: 1px;
-  bottom: 100%;
-  width: 4px;
-  height: 4px;
-  border: 1px solid #b5bfa9;
-  border-radius: 4px 4px 0 0;
 }
 .phone-device {
   position: absolute;
@@ -124,6 +104,7 @@
   justify-content: space-between;
   font-size: 13px;
   font-weight: 700;
+  font-variant-numeric: tabular-nums;
 }
 .phone-camera {
   position: absolute;
@@ -136,23 +117,10 @@
   background: #050604;
 }
 .phone-indicators {
-  display: flex;
-  align-items: center;
-  gap: 5px;
-}
-.phone-indicators i {
-  width: 14px;
-  height: 10px;
-  background: currentColor;
-  clip-path: polygon(0 100%, 0 70%, 20% 70%, 20% 45%, 49% 45%, 49% 25%, 75% 25%, 75% 0, 100% 0, 100% 100%);
-}
-.phone-indicators b {
-  width: 17px;
-  height: 9px;
-  border: 1px solid #a2a59c;
-  border-radius: 3px;
-  background: var(--paper) content-box;
-  padding: 1px;
+  display: block;
+  width: 76px;
+  height: auto;
+  fill: currentColor;
 }
 .home-indicator {
   width: 88px;
