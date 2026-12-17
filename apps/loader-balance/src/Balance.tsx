@@ -16,6 +16,7 @@ export function Balance({ visible }: { visible: boolean }) {
     visitors: [] as Visitor[],
     current: 0,
     returning: false,
+    routeChange: 0,
   })
   const visitor = traffic.visitors[traffic.current]
 
@@ -32,15 +33,17 @@ export function Balance({ visible }: { visible: boolean }) {
         visitors: [...previous.visitors, visitor],
         current: previous.visitors.length,
         returning: false,
+        routeChange: previous.routeChange + 1,
       }
     })
   }
 
-  function revisit(index: number) {
+  function revisit(index: number, replayRoute = false) {
     setTraffic((previous) => ({
       ...previous,
       current: index,
       returning: true,
+      routeChange: replayRoute ? previous.routeChange + 1 : previous.routeChange,
     }))
   }
 
@@ -75,7 +78,7 @@ export function Balance({ visible }: { visible: boolean }) {
         values={[traffic.a, traffic.b]}
         active={visitor?.version}
         visible={visible}
-        routeChange={traffic.visitors.length}
+        routeChange={traffic.routeChange}
       />
       <label className="loader-balance-split" htmlFor={slider}>
         <span>
@@ -101,7 +104,7 @@ export function Balance({ visible }: { visible: boolean }) {
       <button
         type="button"
         className="loader-balance-repeat"
-        onClick={() => revisit(traffic.current)}
+        onClick={() => revisit(traffic.current, true)}
         disabled={!visitor}
       >
         Repetir visita do mesmo IP

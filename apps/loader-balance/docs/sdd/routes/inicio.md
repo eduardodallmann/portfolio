@@ -10,7 +10,7 @@ Nas duas abas, a linha do destino escolhido aparece sobre as linhas neutras desd
 
 O controle começa em 50/50 e aceita percentuais inteiros de 0 a 100. **Novo visitante** gera um IP e o atribui à versão que aproxima os totais de visitantes únicos da proporção escolhida. Nos extremos, todos os novos IPs seguem para a versão com 100%. Mudar a proporção mantém as atribuições existentes.
 
-O diagrama anima o percurso ao criar um visitante, destaca o destino e mostra o total de cada versão. **Repetir visita do mesmo IP** mostra a atribuição do visitante selecionado com o diagrama estático. O seletor de IP também permite revisitar qualquer visitante anterior. Em ambos os casos a versão fica fixa e os contadores permanecem iguais. A animação de percurso respeita a preferência por movimento reduzido.
+O diagrama anima o percurso ao criar um visitante, destaca o destino e mostra o total de cada versão. Cada clique em **Repetir visita do mesmo IP** reinicia a animação desde a origem até a versão já atribuída ao IP selecionado. O seletor de IP permite consultar o destino de qualquer visitante anterior sem iniciar a animação. Os contadores consideram apenas visitantes únicos. A animação de percurso respeita a preferência por movimento reduzido.
 
 ## Segregação
 
