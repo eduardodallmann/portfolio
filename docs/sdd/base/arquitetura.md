@@ -14,6 +14,12 @@ A API usa módulos ES como o NestJS 12. No desenvolvimento, o `tsc-watch` recomp
 
 A Vercel serve esse diretório estático e encaminha `/api/*` ao projeto NestJS independente, preservando o caminho. As telas usam os mesmos contratos e URLs de consulta em desenvolvimento e produção. Os nomes dos projetos, domínios e configurações de build estão no [guia de deploy](../../../README.md#deploy-na-vercel).
 
+## Abertura do orquestrador
+
+`Opening` compõe `Navigation` e `Hero`, componentes React locais que adaptam seu layout à largura disponível por consultas de contêiner. `Hero` recebe o perfil e o estado de falha e inclui a faixa de tecnologias. O orquestrador mantém uma única consulta de perfil e uma única instância interativa do menu. A prévia do celular reutiliza os componentes com o mesmo estado de apresentação.
+
+A aproximação usa posicionamento sticky e transformações CSS. O progresso acompanha a rolagem nativa e as dimensões são recalculadas com `ResizeObserver` quando o conteúdo muda. A escolha de tecnologia para a abertura, a faixa e as microanimações está registrada na [ADR 0002](../adr/0002-animacoes.md).
+
 ## Componentes
 
 | Pacote | Interface pública |

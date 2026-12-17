@@ -9,6 +9,9 @@ Use o `llms.txt` da tecnologia afetada para localizar o guia ou a referência de
 | React | Efeitos no orquestrador, montagem e desmontagem de `loader-balance` e composição em `ui-react`. | [React](https://react.dev/llms.txt) |
 | NestJS | Inicialização da API, módulos e rotas HTTP do controlador. | [NestJS](https://docs.nestjs.com/llms.txt) |
 | Vercel | Projetos do monorepo, build estático, função NestJS e encaminhamento de `/api`. | [Vercel](https://vercel.com/llms.txt) |
+| Rive | Autoria e integração de futuras microanimações em arquivos `.riv`. | [Índice Rive](https://rive.app/docs/llms.txt) · [Runtime Web](https://rive.app/docs/runtimes/web/web-js) |
+
+A abertura usa APIs da plataforma para fixar o palco, medir conteúdos responsivos e desenhar o progresso da rolagem. [Posicionamento sticky](https://developer.mozilla.org/en-US/docs/Web/CSS/position#sticky) · [Consultas de contêiner](https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_containment/Container_queries) · [ResizeObserver](https://developer.mozilla.org/en-US/docs/Web/API/ResizeObserver)
 
 ## Deploy na Vercel
 

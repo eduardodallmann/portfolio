@@ -4,7 +4,10 @@ Com os quatro serviços ativos, o visitante abre a página inicial. O orquestrad
 
 ## Cenários de verificação manual
 
-1. Abra a porta 3000. Confira nome e atuação. Baixar CV entrega um PDF. Navegue pelas seções Sobre e Experiência. Em uma tela estreita, use o menu do cabeçalho.
+1. Abra a porta 3000 e verifique a apresentação.
+   - Acima de 670 px, confira menu, perfil e faixa dentro da janela e do celular. Role lentamente, volte ao topo e use Entrar no site. A janela deve chegar ao tamanho natural, o celular deve sair pela direita e Sobre deve seguir a faixa.
+   - Repita a 670 px e com movimento reduzido no desktop. A página deve abrir diretamente no menu e no hero nos dois casos.
+   - Confira nome e atuação. Baixar CV entrega um PDF. Navegue pelas seções Sobre e Experiência. Em uma tela estreita, use o menu do cabeçalho.
 2. Acione Ver projetos. Os dois cartões ficam acima do painel de Loader Balance. Confira os percentuais dos servidores.
 3. No cartão Bank Value Transfers, acione Ver demonstração. O foco vai para o painel. Confira destinatários, referências e valores em reais.
 4. Volte ao cartão Loader Balance e abra a demonstração. O painel Angular é desmontado e o tráfego aparece novamente. Uma carga atrasada de uma seleção anterior deve ser descartada.

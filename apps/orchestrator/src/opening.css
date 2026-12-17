@@ -1,0 +1,184 @@
+.opening[data-framed='true'] {
+  position: relative;
+  overflow-x: clip;
+  isolation: isolate;
+  --surround: 1;
+}
+.opening[data-framed='true']::after {
+  content: '';
+  display: block;
+  height: 88svh;
+}
+.opening[data-framed='true'] .opening-stage {
+  position: sticky;
+  top: 0;
+}
+.scene-backdrop {
+  position: absolute;
+  inset: 0 0 auto;
+  height: max(100%, 100svh);
+  pointer-events: none;
+  opacity: var(--surround);
+  background:
+    radial-gradient(ellipse at 93% 10%, #e7f8a3 0%, #abca5b 17%, transparent 48%),
+    radial-gradient(ellipse at 18% 105%, #74849e 0%, #455e65 16%, transparent 49%),
+    radial-gradient(ellipse at 69% 32%, #56653e 3%, transparent 50%),
+    linear-gradient(120deg, #101411 14%, #20291d 60%, #354026);
+}
+.desktop-device {
+  position: relative;
+  transform-origin: top left;
+}
+.opening[data-framed='true']:not([data-entered='true']) .desktop-device::before {
+  content: '';
+  position: absolute;
+  inset: -49px -2px -2px;
+  border: 2px solid #555951;
+  border-radius: 19px;
+  box-shadow: 0 32px 85px -20px #050806aa, 0 5px 14px #05080638;
+  pointer-events: none;
+  opacity: var(--surround);
+}
+.opening[data-framed='true']:not([data-entered='true']) .desktop-device > .device-content {
+  overflow: clip;
+  border-radius: 0 0 calc(16px * var(--surround)) calc(16px * var(--surround));
+}
+.browser-bar {
+  position: absolute;
+  inset: auto 0 100%;
+  height: 48px;
+  display: grid;
+  place-items: center;
+  border-radius: 16px 16px 0 0;
+  border-bottom: 1px solid #383b36;
+  background: linear-gradient(#2b2e29, #21241f);
+  opacity: var(--surround);
+}
+.window-lights {
+  position: absolute;
+  left: 19px;
+  display: flex;
+  gap: 8px;
+}
+.window-lights i {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: #e98072;
+}
+.window-lights i:nth-child(2) { background: #e8bf6b; }
+.window-lights i:last-child { background: #a4c679; }
+.address {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border: 1px solid #44483f;
+  border-radius: 7px;
+  background: #181b16;
+  padding: 6px 26px;
+  color: #d4d8ca;
+  font: 13px var(--mono);
+}
+.address i {
+  position: relative;
+  width: 8px;
+  height: 6px;
+  border-radius: 1px;
+  background: #b5bfa9;
+}
+.address i::before {
+  content: '';
+  position: absolute;
+  left: 1px;
+  bottom: 100%;
+  width: 4px;
+  height: 4px;
+  border: 1px solid #b5bfa9;
+  border-radius: 4px 4px 0 0;
+}
+.phone-device {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 424px;
+  padding: 9px;
+  border: 2px solid #979c90;
+  border-radius: 47px;
+  background: linear-gradient(135deg, #41453c, #0b0d0b 28%, #454a40 67%, #131611);
+  box-shadow: inset 0 0 0 3px #22251f, 7px 15px 32px #05080566;
+  transform-origin: top left;
+  pointer-events: none;
+}
+.phone-glass {
+  overflow: hidden;
+  border: 2px solid #050604;
+  border-radius: 36px;
+  background: var(--ink);
+}
+.phone-status {
+  position: relative;
+  height: 34px;
+  padding: 4px 25px 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 13px;
+  font-weight: 700;
+}
+.phone-camera {
+  position: absolute;
+  top: 7px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 78px;
+  height: 19px;
+  border-radius: 20px;
+  background: #050604;
+}
+.phone-indicators {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+.phone-indicators i {
+  width: 14px;
+  height: 10px;
+  background: currentColor;
+  clip-path: polygon(0 100%, 0 70%, 20% 70%, 20% 45%, 49% 45%, 49% 25%, 75% 25%, 75% 0, 100% 0, 100% 100%);
+}
+.phone-indicators b {
+  width: 17px;
+  height: 9px;
+  border: 1px solid #a2a59c;
+  border-radius: 3px;
+  background: var(--paper) content-box;
+  padding: 1px;
+}
+.home-indicator {
+  width: 88px;
+  height: 4px;
+  margin: 9px auto;
+  border-radius: 3px;
+  background: #a9b09e;
+}
+.enter-site {
+  position: absolute;
+  z-index: 1;
+  top: 94svh;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px;
+  border: 1px solid #bcc6a955;
+  border-radius: 24px;
+  background: #141a14d9;
+  color: var(--paper);
+  font: 12px/1.3 var(--mono);
+}
+.enter-site portfolio-icon { color: var(--lime); }
+.opening[data-prompt='false'] .enter-site,
+.opening[data-entered='true'] :is(.phone-device, .browser-bar, .scene-backdrop) {
+  visibility: hidden;
+}

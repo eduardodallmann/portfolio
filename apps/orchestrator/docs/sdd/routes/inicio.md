@@ -2,7 +2,11 @@
 
 A rota `/` apresenta Eduardo Dallmann em uma página em português. O cabeçalho navega pelas âncoras Início, Sobre, Experiência e Projetos, indica a seção atual e oferece contato por e-mail no rodapé. Em telas pequenas, o botão de menu expõe as mesmas âncoras.
 
-A abertura consulta `GET /api/profile` para nome, atuação e introdução. Durante a leitura usa o nome e a atuação provisórios e informa o carregamento na introdução. Se a leitura falhar, a introdução informa a indisponibilidade e as demais seções continuam acessíveis. As ações Ver projetos e Baixar CV levam à seção de demonstrações e ao PDF local, respectivamente.
+Acima de 670 px, a abertura enquadra o menu e o hero reais em uma janela com o endereço `dallmann.vercel.app`. Um celular em primeiro plano apresenta os mesmos componentes em sua largura móvel. As duas telas terminam na faixa de tecnologias. Os links da janela funcionam desde a chegada. A réplica no celular é decorativa e fica fora da navegação por teclado e da árvore de acessibilidade.
+
+Ao rolar, a janela se expande até o tamanho natural, a moldura desaparece e o celular sai pela direita. A rolagem continua para Sobre e as seções seguintes. Rolar de volta ao topo recompõe a cena. O botão Entrar no site leva ao fim da aproximação. Até 670 px, inclusive, ou com preferência por movimento reduzido, a página abre diretamente no cabeçalho e no hero.
+
+A abertura consulta `GET /api/profile` uma única vez e compartilha nome, atuação e introdução entre as telas. Durante a leitura usa o nome e a atuação provisórios e informa o carregamento na introdução. Se a leitura falhar, a introdução informa a indisponibilidade e as demais seções continuam acessíveis. As ações Ver projetos e Baixar CV levam à seção de demonstrações e ao PDF local, respectivamente.
 
 Os cartões de experiência e projeto, os marcadores de tecnologia, os títulos de seção, os ícones e os estilos de ação usam a biblioteca compartilhada. A faixa de tecnologias, o retrato e as ilustrações dos projetos pertencem à composição do portfólio.
 

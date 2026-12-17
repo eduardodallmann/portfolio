@@ -8,6 +8,7 @@ O SDD descreve o comportamento vigente. Para uma mudança, leia a especificaçã
 | Fontes oficiais de Vite, Angular, React, NestJS e Vercel | [Índices `llms.txt`](base/fontes-oficiais.md) |
 | Inicialização, comandos e deploy | [Operação local e Vercel](../../README.md) |
 | Decisão sobre fronteiras entre frameworks | [ADR 0001](adr/0001-federacao.md) |
+| Escolha de animação para a abertura e a faixa | [ADR 0002](adr/0002-animacoes.md) |
 | Jornada entre perfil e projetos | [Explorar portfólio](flows/explorar-portfolio.md) |
 | Respostas HTTP | [Endpoints da API](../../apps/api/docs/sdd/endpoints/consultas.md) |
 | Estado e apresentação de cada tela | [Orquestrador](../../apps/orchestrator/docs/sdd/routes/inicio.md), [distribuição](../../apps/loader-balance/docs/sdd/routes/inicio.md) e [transferências](../../apps/bank-value-transfers/docs/sdd/routes/inicio.md) |
