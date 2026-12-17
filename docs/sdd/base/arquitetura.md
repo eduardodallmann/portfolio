@@ -12,6 +12,8 @@ O build de deploy reúne as três entradas HTML em um único `dist/` na raiz. O 
 
 A API usa módulos ES como o NestJS 12. No desenvolvimento, o `tsc-watch` recompila a aplicação e reinicia a entrada compilada após cada build bem-sucedido.
 
+Cada entrada de página inicializa o Vercel Web Analytics com `inject()` de `@vercel/analytics`. Os módulos federados expõem apenas a montagem dos painéis. Assim, alternar a demonstração no orquestrador mantém uma única visualização da página inicial.
+
 A Vercel serve esse diretório estático e encaminha `/api/*` ao projeto NestJS independente, preservando o caminho. As telas usam os mesmos contratos e URLs de consulta em desenvolvimento e produção. Os nomes dos projetos, domínios e configurações de build estão no [guia de deploy](../../../README.md#deploy-na-vercel).
 
 ## Abertura do orquestrador

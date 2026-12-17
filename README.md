@@ -47,6 +47,8 @@ Os projetos usam Node.js 26.x. O Corepack está habilitado em Production e Previ
 
 O [vercel.json da raiz](vercel.json) define o build estático e encaminha `/api/*` ao domínio de produção da API, inclusive em previews do front. O [vercel.json da API](apps/api/vercel.json) seleciona o preset NestJS. Para verificar uma publicação, abra o perfil e alterne entre os dois projetos conforme o [roteiro de navegação](docs/sdd/flows/explorar-portfolio.md).
 
+Para coletar visitas, habilite **Web Analytics** no painel do projeto `dallmann` antes do deploy. Após a publicação, abra o portfólio e confira a visita na aba **Analytics** do projeto. [Guia do Vercel Web Analytics](https://vercel.com/docs/analytics/quickstart)
+
 ## Desenvolvimento
 
 Consulte o [índice do SDD](docs/sdd/README.md) para localizar contratos, decisões e comportamento de cada tela.

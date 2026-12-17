@@ -1,4 +1,5 @@
 import { createRoot } from 'react-dom/client'
+import { inject } from '@vercel/analytics'
 import { Brand, Card, Icon, SectionHeading, Tag } from '@portfolio/ui-react'
 import { Opening } from './Opening'
 import { Projects } from './Projects'
@@ -117,4 +118,5 @@ function App() {
   )
 }
 
+inject()
 createRoot(document.getElementById('root')!).render(<App />)
