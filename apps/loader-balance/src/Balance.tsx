@@ -55,12 +55,12 @@ export function Balance({ visible }: { visible: boolean }) {
         Ajuste a divisão e envie visitantes para duas versões de uma página.
       </p>
       <RouteBoard
-        sourceLabel="IP simulado"
+        sourceLabel="IP do visitante"
         source={
           visitor ? (
             <select
               className="loader-balance-ip"
-              aria-label="Revisitar um IP simulado"
+              aria-label="Selecionar IP do visitante"
               value={traffic.current}
               onChange={(event) => revisit(Number(event.target.value))}
             >

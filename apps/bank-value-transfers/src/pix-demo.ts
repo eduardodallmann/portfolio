@@ -1,4 +1,4 @@
-import { Component, DestroyRef, ElementRef, inject, signal } from '@angular/core'
+import { Component, CUSTOM_ELEMENTS_SCHEMA, DestroyRef, ElementRef, inject, signal } from '@angular/core'
 import { IconComponent } from '@portfolio/ui-angular'
 import './pix-demo.css'
 
@@ -25,6 +25,7 @@ function parseCents(value: string) {
 @Component({
   selector: 'pf-pix-demo',
   imports: [IconComponent],
+  schemas: [CUSTOM_ELEMENTS_SCHEMA],
   templateUrl: './pix-demo.html',
 })
 export class PixDemo {

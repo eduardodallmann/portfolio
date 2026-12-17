@@ -1,4 +1,4 @@
-<section class="pix-wallets" aria-label="Simulação de Pix entre duas contas">
+<section class="pix-wallets" aria-label="Pix entre duas contas">
   <div class="switcher" role="group" aria-label="Escolher conta">
     @for (account of accounts; track account.id) {
       <button type="button" [attr.data-account]="account.id" [attr.aria-pressed]="active() === account.id"
@@ -7,10 +7,10 @@
   </div>
   <div class="deck">
     @for (account of accounts; track account.id) {
-      <div class="device" [class.front]="active() === account.id" [class.recipient]="account.id === 'recipient'">
+      <portfolio-phone-frame class="device" [class.front]="active() === account.id" [class.recipient]="account.id === 'recipient'">
         <section class="screen" [inert]="active() !== account.id" [attr.aria-label]="'Carteira de ' + account.name">
           <div class="wallet-head">
-            <div class="brand"><pf-icon name="pix" /> Pix <small>Simulação</small></div>
+            <div class="brand"><pf-icon name="pix" /> Pix</div>
             <h4 #heading tabindex="-1">{{ account.name }}</h4>
             <span class="balance-label">Saldo disponível</span>
             <strong class="balance">{{ money(account.initialBalance + (account.id === 'sender' ? -totalSent() : totalSent())) }}</strong>
@@ -76,7 +76,7 @@
           <button class="bring-forward" type="button" tabindex="-1" [attr.aria-label]="'Trazer conta de ' + account.first + ' para frente'"
             (click)="showAccount(account.id)"></button>
         }
-      </div>
+      </portfolio-phone-frame>
     }
   </div>
   <p class="sr-only" role="status">{{ announcement() }}</p>

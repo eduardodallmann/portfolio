@@ -9,8 +9,8 @@ const projects = [
     title: 'Testes A/B e liberação progressiva',
     stack: 'React',
     description: [
-      'Na empresa em que trabalhei, precisávamos comparar versões de uma página e lançar funcionalidades com segurança. Ajudei a construir uma solução para testar novidades com um grupo de clientes antes de ampliar o acesso.',
-      'Recriei essas decisões em React. Distribua os visitantes entre A e B e volte com o mesmo IP para conferir a versão atribuída. Depois, libere uma funcionalidade por estado e acompanhe a experiência de cada grupo de clientes.',
+      'Para comparar duas versões de uma página, precisávamos que cada cliente encontrasse a mesma versão quando voltasse. Ajudei a distribuir os visitantes entre A e B e a contar cada um uma única vez. Assim, quem acessava a página com mais frequência não ganhava peso extra na contagem.',
+      'Também passamos a liberar funcionalidades por estado. A equipe podia começar com um grupo menor, acompanhar o que acontecia com esses clientes e decidir quando ampliar o acesso.',
     ],
     load: () => import('balance/mount'),
   },
@@ -19,8 +19,8 @@ const projects = [
     title: 'Pix entre duas contas',
     stack: 'Angular',
     description: [
-      'Participei do desenvolvimento do Pix em um grande banco tradicional. Construí interfaces em Angular para a jornada de transferências do aplicativo, trabalhando em uma arquitetura de microfrontends.',
-      'Neste portfólio, recriei os dois lados de um Pix. Envie um valor pela conta da Clara, confira o comprovante e acompanhe a notificação na conta do Miguel. As duas contas são fictícias e a simulação acontece no navegador.',
+      'Trabalhei no Pix de um grande banco tradicional, desenvolvendo interfaces em Angular para os microfrontends do aplicativo. Um cuidado de segurança foi reunir destinatário, valor e saldo na tela de envio. Assim, o cliente pode perceber um engano antes de transferir, e o formulário bloqueia valores acima do saldo.',
+      'Depois do envio, quem paga precisa do comprovante e quem recebe quer saber de onde veio o dinheiro. O comprovante e a notificação mostram o mesmo valor e a mesma referência. Isso permite identificar qual transferência gerou o crédito, mesmo quando há dois pagamentos de valor igual.',
     ],
     load: () => import('transfers/mount'),
   },
@@ -53,8 +53,8 @@ function Demo({ project }: { project: (typeof projects)[number] }) {
   }, [project])
   return (
     <div className="project-demo">
-      {status === 'loading' && <p role="status">Carregando demonstração…</p>}
-      {status === 'failed' && <p role="alert">Demonstração indisponível no momento.</p>}
+      {status === 'loading' && <p role="status">Carregando projeto…</p>}
+      {status === 'failed' && <p role="alert">Projeto indisponível no momento.</p>}
       <div ref={container} />
     </div>
   )

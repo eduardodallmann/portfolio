@@ -41,17 +41,9 @@
     linear-gradient(135deg, #e3ddee, #c9bfd9);
 }
 .project-phone {
+  --phone-screen-min-height: 538px;
   width: min(100%, 376px);
   min-width: 0;
-}
-.project-phone .phone-glass {
-  display: flex;
-  flex-direction: column;
-  min-height: 538px;
-}
-.project-phone .phone-status {
-  color: var(--paper);
-  flex: none;
 }
 .project-demo {
   flex: 1;
@@ -76,11 +68,8 @@
     padding: 0;
     background: none;
   }
-  .project-phone, .project-phone .phone-glass {
+  .project-phone {
     display: contents;
-  }
-  .project-phone :is(.phone-status, .home-indicator) {
-    display: none;
   }
   .project-demo {
     border-radius: 18px;

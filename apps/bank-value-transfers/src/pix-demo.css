@@ -42,43 +42,25 @@
     --deep: #352447;
     grid-area: 1 / 1;
     position: relative;
-    display: flex;
-    width: min(80%, 310px);
-    padding: 7px;
-    border: 2px solid #726b7a;
-    border-radius: 34px;
-    background: linear-gradient(125deg, #443e48, #151317 40%, #322f35);
-    box-shadow: inset 0 0 0 2px #201d24, 4px 10px 18px #24173333;
+    width: min(82%, 376px);
+    --phone-screen-min-height: 538px;
     transform: translate(17%, -32px) rotate(5deg) scale(.94);
     z-index: 0;
   }
   .device.recipient { --accent: #acdcca; --deep: #173f38; }
   .device.front { z-index: 1; transform: translateX(-8%); }
-  .device::after {
-    content: '';
-    position: absolute;
-    top: 15px;
-    left: 50%;
-    width: 48px;
-    height: 8px;
-    transform: translateX(-50%);
-    background: #171419;
-    border-radius: 12px;
-    pointer-events: none;
-  }
-  .bring-forward { position: absolute; inset: 0; border: 0; border-radius: inherit; background: transparent; }
+  .bring-forward { position: absolute; inset: 0; border: 0; border-radius: 47px; background: transparent; }
   .screen {
     width: 100%;
-    min-height: 460px;
+    flex: 1;
     overflow: hidden;
-    border-radius: 25px;
     background: #faf9f6;
   }
   .wallet-head {
     position: relative;
     isolation: isolate;
     overflow: hidden;
-    padding: 25px 18px 16px;
+    padding: 16px 18px;
     color: var(--deep);
     background: var(--accent);
   }
@@ -98,7 +80,6 @@
   }
   .brand { display: flex; align-items: center; gap: 6px; font-size: 18px; font-weight: 750; }
   pf-icon { display: inline-flex; }
-  .brand small { margin-left: auto; font: 600 11px/1.3 system-ui, sans-serif; }
   h4 { margin: 14px 0 8px; font-size: 22px; line-height: 1.08; letter-spacing: -.045em; }
   .balance-label, .payee small, .field > span:first-child { display: block; color: #55525c; font-size: 12px; }
   .balance-label { color: inherit; }
@@ -175,17 +156,17 @@
     .deck { padding: 0; }
     .device, .device.front {
       width: 100%;
-      padding: 0;
+      display: block;
       border: 0;
+      padding: 0;
       background: none;
       box-shadow: none;
       transform: none;
       transition: none;
     }
     .device:not(.front) { visibility: hidden; }
-    .device::after, .bring-forward { display: none; }
+    .bring-forward { display: none; }
     .screen { border-radius: 12px; min-height: 0; }
-    .wallet-head { padding-top: 16px; }
   }
 }
 @keyframes pix-arrive { from { opacity: .25; transform: translateY(-9px); } }

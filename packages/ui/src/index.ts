@@ -19,3 +19,4 @@ if (!customElements.get('portfolio-metric')) {
 }
 
 export * from './elements'
+import './phone-frame'

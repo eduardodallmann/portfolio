@@ -20,7 +20,7 @@ A Vercel serve esse diretório estático e encaminha `/api/*` ao projeto NestJS 
 
 `Opening` compõe `Navigation` e `Hero`, componentes React locais que adaptam seu layout à largura disponível por consultas de contêiner. `Hero` recebe o perfil e o estado de falha e inclui a faixa de tecnologias. O orquestrador mantém uma única consulta de perfil e uma única instância interativa do menu. A prévia do celular reutiliza os componentes com o mesmo estado de apresentação.
 
-`PhoneFrame` compartilha a moldura, o relógio local, os indicadores de status e a barra inferior entre a abertura e a demonstração de distribuição de tráfego. A abertura controla a escala, o posicionamento e o caráter decorativo da sua réplica. O remote de Pix compõe o próprio par de aparelhos para que a troca de contas também funcione na entrada individual.
+O Web Component `portfolio-phone-frame`, de `@portfolio/ui`, fornece moldura, relógio local, indicadores de status e barra inferior. O orquestrador o consome em `PhoneFrame` na abertura e na distribuição de tráfego. O remote Angular usa uma instância por conta Pix e controla a sobreposição dos aparelhos. A abertura controla a escala, a posição e o caráter decorativo da sua réplica.
 
 A aproximação usa posicionamento sticky e transformações CSS. O progresso acompanha a rolagem nativa e as dimensões são recalculadas com `ResizeObserver` quando o conteúdo muda. A escolha de tecnologia para a abertura, a faixa e as microanimações está registrada na [ADR 0002](../adr/0002-animacoes.md).
 
