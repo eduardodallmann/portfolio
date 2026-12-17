@@ -14,7 +14,7 @@ Entre a apresentação e a seção Sobre, as marcas de React, TypeScript, Node.j
 
 Em Projetos, cada descrição acompanha uma instância interativa do respectivo microfront. No desktop, Testes A/B e liberação progressiva (React) tem texto à esquerda e o mesmo componente de celular da abertura à direita. Pix entre duas contas (Angular) inverte essa ordem e apresenta dois celulares sobrepostos com a mesma moldura. Os próximos projetos alternam pelo índice na lista. Até 670 px, o texto aparece primeiro e a demonstração em seguida, sem moldura, barra de status ou indicador inferior.
 
-Os textos apresentam a experiência de Eduardo em primeira pessoa. A descrição dos testes A/B explica por que manter a versão por visitante, contar clientes únicos e ampliar a liberação por estado. A do Pix contextualiza sua participação em Angular e microfrontends em um grande banco tradicional e explica os cuidados antes e depois do envio, da conferência do destinatário à identificação do crédito pela referência.
+Os textos apresentam a experiência de Eduardo em primeira pessoa. A descrição dos testes A/B explica por que manter a versão por visitante, contar clientes únicos e ampliar a liberação por estado. A do Pix contextualiza sua participação em Angular e microfrontends em um grande banco tradicional e descreve a conferência antes de transferir e o uso do estado do formulário para evitar envios repetidos por toque duplo.
 
 Cada demonstração indica o carregamento do seu módulo federado e sinaliza falha de importação ou montagem no próprio espaço. Redimensionar a página ou navegar entre as seções preserva as instâncias e o estado das simulações.
 

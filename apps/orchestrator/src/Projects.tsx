@@ -20,7 +20,7 @@ const projects = [
     stack: 'Angular',
     description: [
       'Trabalhei no Pix de um grande banco tradicional, desenvolvendo interfaces em Angular para os microfrontends do aplicativo. Um cuidado de segurança foi reunir destinatário, valor e saldo na tela de envio. Assim, o cliente pode perceber um engano antes de transferir, e o formulário bloqueia valores acima do saldo.',
-      'Depois do envio, quem paga precisa do comprovante e quem recebe quer saber de onde veio o dinheiro. O comprovante e a notificação mostram o mesmo valor e a mesma referência. Isso permite identificar qual transferência gerou o crédito, mesmo quando há dois pagamentos de valor igual.',
+      'Um caso que levei em conta foi o toque duplo em “Enviar Pix”. O segundo toque pode chegar antes de o comprovante aparecer. Por isso, vinculei o envio ao estado do formulário. Assim que a interface aceita a transferência, ela ignora novas tentativas de enviar pelo mesmo formulário.',
     ],
     load: () => import('transfers/mount'),
   },
