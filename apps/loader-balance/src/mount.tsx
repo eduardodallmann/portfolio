@@ -4,26 +4,29 @@ import type { Mount } from '@portfolio/contracts'
 import { Icon } from '@portfolio/ui-react'
 import { Balance } from './Balance'
 import { Rollout } from './Rollout'
-import './canary.css'
+import './loader-balance.css'
 
-const tabs = ['Balanceamento', 'Segregação']
+const tabs = [
+  { label: 'Balanceamento', Panel: Balance },
+  { label: 'Segregação', Panel: Rollout },
+]
 
-function Canary() {
+function LoaderBalance() {
   const id = useId()
   const [selected, setSelected] = useState(0)
 
   return (
-    <section className="canary" aria-label="Simulador Canary">
-      <div className="canary-brand">
+    <section className="loader-balance" aria-label="Simulador Loader Balance">
+      <div className="loader-balance-brand">
         <span>
           <Icon name="route" />
         </span>
-        Canary
+        Loader Balance
       </div>
-      <div className="canary-tabs" role="tablist" aria-label="Modo da simulação">
-        {tabs.map((tab, index) => (
+      <div className="loader-balance-tabs" role="tablist" aria-label="Modo da simulação">
+        {tabs.map(({ label }, index) => (
           <button
-            key={tab}
+            key={label}
             type="button"
             role="tab"
             aria-selected={selected === index}
@@ -41,27 +44,29 @@ function Canary() {
               document.getElementById(`${id}-tab-${next}`)?.focus()
             }}
           >
-            {tab}
+            {label}
           </button>
         ))}
       </div>
-      {[<Balance />, <Rollout />].map((panel, index) => (
-        <div
-          key={tabs[index]}
-          role="tabpanel"
-          id={`${id}-panel-${index}`}
-          aria-labelledby={`${id}-tab-${index}`}
-          hidden={selected !== index}
-        >
-          {panel}
-        </div>
-      ))}
+      <div className="loader-balance-panels">
+        {tabs.map(({ label, Panel }, index) => (
+          <div
+            key={label}
+            role="tabpanel"
+            id={`${id}-panel-${index}`}
+            aria-labelledby={`${id}-tab-${index}`}
+            inert={selected !== index}
+          >
+            <Panel visible={selected === index} />
+          </div>
+        ))}
+      </div>
     </section>
   )
 }
 
 export const mount: Mount = async (host) => {
   const root = createRoot(host)
-  root.render(<Canary />)
+  root.render(<LoaderBalance />)
   return () => root.unmount()
 }

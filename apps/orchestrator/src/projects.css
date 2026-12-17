@@ -24,6 +24,7 @@
   line-height: 1.1;
   letter-spacing: -.045em;
 }
+.project-copy p + p { margin-top: 12px; }
 .project-stage {
   grid-area: stage;
   display: grid;

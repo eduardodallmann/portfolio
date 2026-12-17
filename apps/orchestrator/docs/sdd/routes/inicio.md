@@ -14,6 +14,8 @@ Entre a apresentação e a seção Sobre, as marcas de React, TypeScript, Node.j
 
 Em Projetos, cada descrição acompanha uma instância interativa do respectivo microfront. No desktop, Loader Balance (React) tem texto à esquerda e o mesmo componente de celular da abertura à direita. Bank Value Transfers (Angular) inverte essa ordem. Os próximos projetos alternam pelo índice na lista. Até 670 px, o texto aparece primeiro e a demonstração em seguida, sem moldura, barra de status ou indicador inferior.
 
+A descrição do Loader Balance explica como a contagem de visitantes únicos orienta a distribuição de tráfego, como o IP mantém a versão em visitas seguintes e como o cadastro em uma estrutura comercial permite liberar um recurso por etapas. A simulação usa estados brasileiros para representar essas estruturas.
+
 Cada demonstração indica o carregamento do seu módulo federado e sinaliza falha de importação ou montagem no próprio espaço. Redimensionar a página ou navegar entre as seções preserva as instâncias e o estado das simulações.
 
 ## Conteúdo provisório

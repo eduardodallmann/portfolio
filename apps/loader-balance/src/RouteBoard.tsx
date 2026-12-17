@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react'
+import { useLayoutEffect, useRef, type ReactNode } from 'react'
 
 const routes = [
   'M120 0 V11 Q120 20 110 20 H67 Q58 20 58 29 V41',
@@ -11,7 +11,8 @@ interface RouteBoardProps {
   destinations: [string, string]
   values: [number, number] | [string, string]
   active?: number
-  visit?: number
+  visible: boolean
+  routeChange: number
 }
 
 export function RouteBoard({
@@ -20,14 +21,28 @@ export function RouteBoard({
   destinations,
   values,
   active,
-  visit,
+  visible,
+  routeChange,
 }: RouteBoardProps) {
+  const packet = useRef<SVGCircleElement>(null)
+  const previousChange = useRef(routeChange)
+  useLayoutEffect(() => {
+    if (previousChange.current === routeChange) return
+    previousChange.current = routeChange
+    if (!visible || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    const animation = packet.current?.animate(
+      [{ offsetDistance: '0%' }, { offsetDistance: '100%' }],
+      { duration: 550, easing: 'ease-out' },
+    )
+    return () => animation?.cancel()
+  }, [routeChange, visible, active])
+
   return (
-    <div className="canary-board">
-      <div className="canary-source-label">{sourceLabel}</div>
-      <strong className="canary-source">{source}</strong>
+    <div className="loader-balance-board">
+      <div className="loader-balance-source-label">{sourceLabel}</div>
+      <strong className="loader-balance-source">{source}</strong>
       <svg
-        className="canary-routes"
+        className="loader-balance-routes"
         viewBox="0 0 240 42"
         preserveAspectRatio="none"
         aria-hidden="true"
@@ -37,16 +52,16 @@ export function RouteBoard({
         ))}
         {active !== undefined && (
           <circle
-            key={visit}
+            ref={packet}
             r="4"
-            className="canary-packet"
+            className="loader-balance-packet"
             style={{ offsetPath: `path('${routes[active]}')` }}
           />
         )}
       </svg>
-      <div className="canary-destinations">
+      <div className="loader-balance-destinations">
         {destinations.map((label, index) => (
-          <div key={label} className="canary-destination" data-active={index === active}>
+          <div key={label} className="loader-balance-destination" data-active={index === active}>
             <span>{label}</span>
             <strong>{values[index]}</strong>
           </div>

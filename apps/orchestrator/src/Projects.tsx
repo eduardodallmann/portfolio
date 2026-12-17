@@ -8,16 +8,20 @@ const projects = [
     id: 'loader-balance',
     title: 'Loader Balance',
     stack: 'React',
-    description:
-      'Uma landing page, duas versões. Experimente como o Canary distribui visitantes em um teste A/B ou libera um recurso aos poucos para grupos diferentes.',
+    description: [
+      'O Loader Balance decide qual versão de uma experiência cada visitante recebe. A escolha pode seguir uma proporção de tráfego ou uma regra de acesso por grupo.',
+      'Em um teste A/B de uma landing page, por exemplo, você pode destinar 30% dos visitantes à versão B. A cada novo IP, o sistema consulta a contagem de cada versão para manter a divisão próxima da meta. Quem volta com o mesmo IP continua na versão que viu primeiro.',
+      'Para lançar um recurso aos poucos, a empresa pode liberar o acesso a uma estrutura comercial por vez. O cliente já pertence a um desses grupos pelo cadastro. Na demonstração, estados brasileiros representam esses grupos. Habilite um estado e veja o que muda para quem está nele.',
+    ],
     load: () => import('balance/mount'),
   },
   {
     id: 'bank-value-transfers',
     title: 'Bank Value Transfers',
     stack: 'Angular',
-    description:
+    description: [
       'Consulte transferências concluídas e acompanhe o valor, o destinatário e a referência de cada operação.',
+    ],
     load: () => import('transfers/mount'),
   },
 ]
@@ -71,7 +75,9 @@ export function Projects() {
             <div className="project-copy">
               <Tag>{project.stack}</Tag>
               <h3 id={project.id}>{project.title}</h3>
-              <p>{project.description}</p>
+              {project.description.map((paragraph) => (
+                <p key={paragraph}>{paragraph}</p>
+              ))}
             </div>
             <div className="project-stage">
               <PhoneFrame className="project-phone">

@@ -7,7 +7,7 @@ interface Visitor {
   version: 0 | 1
 }
 
-export function Balance() {
+export function Balance({ visible }: { visible: boolean }) {
   const slider = useId()
   const [shareB, setShareB] = useState(50)
   const [traffic, setTraffic] = useState({
@@ -15,7 +15,6 @@ export function Balance() {
     b: 0,
     visitors: [] as Visitor[],
     current: 0,
-    visits: 0,
     returning: false,
   })
   const visitor = traffic.visitors[traffic.current]
@@ -32,7 +31,6 @@ export function Balance() {
         b: previous.b + Number(toB),
         visitors: [...previous.visitors, visitor],
         current: previous.visitors.length,
-        visits: previous.visits + 1,
         returning: false,
       }
     })
@@ -42,7 +40,6 @@ export function Balance() {
     setTraffic((previous) => ({
       ...previous,
       current: index,
-      visits: previous.visits + 1,
       returning: true,
     }))
   }
@@ -51,7 +48,7 @@ export function Balance() {
   return (
     <>
       <h3>Distribuição A/B</h3>
-      <p className="canary-intro">
+      <p className="loader-balance-intro">
         Ajuste a divisão e envie visitantes para duas versões de uma página.
       </p>
       <RouteBoard
@@ -59,7 +56,7 @@ export function Balance() {
         source={
           visitor ? (
             <select
-              className="canary-ip"
+              className="loader-balance-ip"
               aria-label="Revisitar um IP simulado"
               value={traffic.current}
               onChange={(event) => revisit(Number(event.target.value))}
@@ -77,9 +74,10 @@ export function Balance() {
         destinations={['Versão A', 'Versão B']}
         values={[traffic.a, traffic.b]}
         active={visitor?.version}
-        visit={traffic.visits}
+        visible={visible}
+        routeChange={traffic.visitors.length}
       />
-      <label className="canary-split" htmlFor={slider}>
+      <label className="loader-balance-split" htmlFor={slider}>
         <span>
           A <b>{100 - shareB}%</b>
         </span>
@@ -97,18 +95,18 @@ export function Balance() {
         value={shareB}
         onChange={(event) => setShareB(Number(event.target.value))}
       />
-      <button type="button" className="canary-send" onClick={newVisitor}>
+      <button type="button" className="loader-balance-send" onClick={newVisitor}>
         <Icon name="plus" /> Novo visitante
       </button>
       <button
         type="button"
-        className="canary-repeat"
+        className="loader-balance-repeat"
         onClick={() => revisit(traffic.current)}
         disabled={!visitor}
       >
         Repetir visita do mesmo IP
       </button>
-      <p role="status" className="canary-feedback">
+      <p role="status" className="loader-balance-feedback">
         {!visitor
           ? 'Os contadores mostram visitantes únicos.'
           : traffic.returning

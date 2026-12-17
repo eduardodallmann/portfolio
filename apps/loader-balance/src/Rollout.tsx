@@ -8,14 +8,16 @@ const states = [
   ['SP', 'São Paulo'],
 ]
 
-export function Rollout() {
+export function Rollout({ visible }: { visible: boolean }) {
   const select = useId()
   const [allowed, setAllowed] = useState(['SC'])
   const [state, setState] = useState('SC')
+  const [routeChange, setRouteChange] = useState(0)
   const enabled = allowed.includes(state)
   const name = states.find(([code]) => code === state)![1]
 
   function toggle(state: string) {
+    setRouteChange((previous) => previous + 1)
     setAllowed((previous) =>
       previous.includes(state) ? previous.filter((code) => code !== state) : [...previous, state],
     )
@@ -24,7 +26,7 @@ export function Rollout() {
   return (
     <>
       <h3>Liberação por estado</h3>
-      <p className="canary-intro">
+      <p className="loader-balance-intro">
         Cada estado representa um grupo de clientes. Escolha quem pode ver o novo recurso.
       </p>
       <RouteBoard
@@ -33,8 +35,10 @@ export function Rollout() {
         destinations={['Versão atual', 'Novo recurso']}
         values={enabled ? ['—', 'Liberado'] : ['Mantida', '—']}
         active={Number(enabled)}
+        visible={visible}
+        routeChange={routeChange}
       />
-      <fieldset className="canary-states">
+      <fieldset className="loader-balance-states">
         <legend>Estados com acesso</legend>
         {states.map(([code, label]) => (
           <label key={code} title={label}>
@@ -48,17 +52,24 @@ export function Rollout() {
           </label>
         ))}
       </fieldset>
-      <label className="canary-field-label" htmlFor={select}>
+      <label className="loader-balance-field-label" htmlFor={select}>
         Estado do visitante
       </label>
-      <select id={select} value={state} onChange={(event) => setState(event.target.value)}>
+      <select
+        id={select}
+        value={state}
+        onChange={(event) => {
+          setState(event.target.value)
+          setRouteChange((previous) => previous + 1)
+        }}
+      >
         {states.map(([code, label]) => (
           <option value={code} key={code}>
             {label}
           </option>
         ))}
       </select>
-      <p role="status" className="canary-feedback">
+      <p role="status" className="loader-balance-feedback">
         {name}
         {enabled ? ' recebe o novo recurso.' : ' continua na versão atual.'}
       </p>
