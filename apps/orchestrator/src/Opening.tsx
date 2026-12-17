@@ -96,6 +96,7 @@ export function Opening() {
         (width * 0.18) / handset.offsetWidth,
         (height * 0.60) / handset.offsetHeight,
       )
+      handset.style.setProperty('--phone-scale', String(phoneScale))
       const phoneLeft = left + width * scale - handset.offsetWidth * phoneScale * 0.44
       const phoneBottom = Math.min(height * 0.89, top + screenHeight * scale + height * 0.055)
 

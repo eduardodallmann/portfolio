@@ -102,9 +102,11 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  font-size: 13px;
-  font-weight: 700;
+}
+.phone-status time {
+  font: 700 clamp(16px, calc(11px / var(--phone-scale, 1)), 38px) / 1 Arial, sans-serif;
   font-variant-numeric: tabular-nums;
+  color: #fff;
 }
 .phone-camera {
   position: absolute;
