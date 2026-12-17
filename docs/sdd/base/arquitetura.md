@@ -42,4 +42,10 @@ O mesmo registro idempotente expõe os componentes do portfólio. Os cartões re
 | Ícone decorativo | `portfolio-icon` com atributo `name` | `Icon` | `IconComponent` / `pf-icon` |
 | Título de seção | `portfolio-section-heading` com slots `label`, padrão e `accent` | `SectionHeading` | `SectionHeadingComponent` / `pf-section-heading` |
 
-Os adaptadores de título recebem `label`, `title` e `accent`. O componente base fornece o título semântico de nível dois. O tipo `IconName` lista os nomes de ícones disponíveis. Ações nativas podem importar `@portfolio/ui/actions.css` e usar `pf-action` com as variantes `pf-action-primary` e `pf-action-secondary`. Cores, espaçamento e bordas dos cartões aceitam personalização pelas propriedades CSS `--card-bg`, `--card-padding`, `--card-border` e `--card-radius`.
+Os adaptadores de título recebem `label`, `title` e `accent`. O componente base fornece o título semântico de nível dois. Ações nativas podem importar `@portfolio/ui/actions.css` e usar `pf-action` com as variantes `pf-action-primary` e `pf-action-secondary`. Cores, espaçamento e bordas dos cartões aceitam personalização pelas propriedades CSS `--card-bg`, `--card-padding`, `--card-border` e `--card-radius`.
+
+### Ícones
+
+`portfolio-icon` usa Tabler Icons (`@tabler/icons`) para ações e indicadores e Simple Icons (`simple-icons`) para as marcas das tecnologias. O Web Component compartilha os mesmos desenhos e nomes entre React e Angular. Os SVGs herdam a cor do texto e ficam ocultos da árvore de acessibilidade. O controle que usa um ícone fornece o rótulo acessível.
+
+Para disponibilizar um ícone, escolha o desenho nos [catálogos oficiais](fontes-oficiais.md), importe seu arquivo `.svg?raw` e registre o nome no [mapa de ícones](../../../packages/ui/src/icons.ts). O tipo `IconName` deriva desse mapa. O Vite inclui os SVGs importados no bundle. Por exemplo, React usa `<Icon name="angular" />` e Angular usa `<pf-icon name="angular" />` após importar `IconComponent`.

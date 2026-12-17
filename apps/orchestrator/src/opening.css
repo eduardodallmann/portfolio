@@ -119,10 +119,10 @@
   background: #050604;
 }
 .phone-indicators {
-  display: block;
-  width: 76px;
-  height: auto;
-  fill: currentColor;
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  font-size: 27px;
 }
 .home-indicator {
   width: 88px;

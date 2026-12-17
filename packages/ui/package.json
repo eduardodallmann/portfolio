@@ -6,5 +6,9 @@
   "exports": {
     ".": "./src/index.ts",
     "./actions.css": "./src/actions.css"
+  },
+  "dependencies": {
+    "@tabler/icons": "^3.59.0",
+    "simple-icons": "^16.41.0"
   }
 }

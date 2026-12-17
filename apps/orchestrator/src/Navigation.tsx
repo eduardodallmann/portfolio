@@ -58,6 +58,7 @@ export function Navigation({ preview = false }: { preview?: boolean }) {
               aria-current={active === id ? 'location' : undefined}
               onClick={() => setOpen(false)}
             >
+              {active === id && <Icon name="dot" />}
               {label}
             </a>
           ))}

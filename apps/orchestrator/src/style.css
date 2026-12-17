@@ -88,13 +88,9 @@ button {
 .site-nav a:hover {
   color: var(--lime);
 }
-.site-nav a[aria-current]::before {
-  content: '';
-  display: inline-block;
+.site-nav a portfolio-icon {
   width: 5px;
   height: 5px;
-  background: currentColor;
-  border-radius: 50%;
   vertical-align: middle;
   margin-right: 7px;
 }
@@ -149,12 +145,11 @@ button {
   border-radius: 99px;
   font: 500 11px/1.2 var(--mono);
 }
-.availability i {
+.availability portfolio-icon {
   width: 7px;
   height: 7px;
-  background: var(--lime);
-  border-radius: 50%;
-  box-shadow: 0 0 8px #bdf76544;
+  color: var(--lime);
+  filter: drop-shadow(0 0 4px #bdf76544);
 }
 h1 {
   font-size: clamp(64px, 7.6cqw, 112px);
@@ -283,7 +278,7 @@ h1 {
   top: 26%;
   transform: rotate(7deg);
 }
-.react-tag portfolio-icon {
+.float-tag portfolio-icon {
   color: var(--lime);
   width: 22px;
   height: 22px;
@@ -292,15 +287,6 @@ h1 {
   left: 0;
   bottom: 21%;
   transform: rotate(-6deg);
-}
-.ts-tag b {
-  background: var(--lime);
-  color: var(--ink);
-  padding: 4px 3px 2px;
-  border-radius: 3px;
-  font:
-    800 14px/1 'DM Sans',
-    sans-serif;
 }
 .code-tile {
   right: 8%;
@@ -316,9 +302,6 @@ h1 {
   color: #758263;
   width: 13px;
   height: 13px;
-  background:
-    linear-gradient(currentColor, currentColor) center/1px 100% no-repeat,
-    linear-gradient(currentColor, currentColor) center/100% 1px no-repeat;
 }
 .cross-top {
   top: 11%;
@@ -358,17 +341,14 @@ h1 {
 }
 .strip-group span {
   white-space: nowrap;
-  gap: clamp(20px, 2.7cqw, 42px);
+  gap: 0.45em;
   margin-left: clamp(20px, 2.7cqw, 42px);
   font-size: 21px;
   font-weight: 720;
   letter-spacing: -0.06em;
 }
-.strip-group i {
+.strip-group portfolio-icon {
   color: #48652b;
-  font:
-    25px/1 Arial,
-    sans-serif;
 }
 .section {
   padding-block: clamp(64px, 7.5vw, 110px);
@@ -566,18 +546,9 @@ h1 {
 }
 .chip {
   width: 28px;
-  height: 21px;
-  border-radius: 4px;
-  background:
-    linear-gradient(
-      90deg,
-      transparent 29%,
-      #928665 30% 33%,
-      transparent 34% 65%,
-      #928665 66% 69%,
-      transparent 70%
-    ),
-    linear-gradient(transparent 46%, #928665 47% 52%, transparent 53%), #dccdad;
+  height: 28px;
+  color: #dccdad;
+  transform: rotate(90deg);
 }
 .front-card strong {
   width: 100%;
@@ -650,6 +621,9 @@ footer {
   justify-content: space-between;
 }
 .footer-line > a:last-child {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35em;
   color: var(--muted);
   font-size: 13px;
 }

@@ -5,7 +5,7 @@ O SDD descreve o comportamento vigente. Para uma mudança, leia a especificaçã
 | Escopo alterado | Documento proprietário |
 | --- | --- |
 | Estrutura, componentes e integração | [Arquitetura](base/arquitetura.md) |
-| Fontes oficiais de Vite, Angular, React, NestJS e Vercel | [Índices `llms.txt`](base/fontes-oficiais.md) |
+| Documentação das tecnologias e catálogos de ícones | [Fontes oficiais](base/fontes-oficiais.md) |
 | Inicialização, comandos e deploy | [Operação local e Vercel](../../README.md) |
 | Decisão sobre fronteiras entre frameworks | [ADR 0001](adr/0001-federacao.md) |
 | Escolha de animação para a abertura e a faixa | [ADR 0002](adr/0002-animacoes.md) |

@@ -31,8 +31,8 @@ export function Card({
   return createElement('portfolio-card', { className }, children)
 }
 
-export function Icon({ name }: { name: IconName }) {
-  return createElement('portfolio-icon', { name, 'aria-hidden': true })
+export function Icon({ name, className }: { name: IconName; className?: string }) {
+  return createElement('portfolio-icon', { name, className, 'aria-hidden': 'true' })
 }
 
 export function SectionHeading({

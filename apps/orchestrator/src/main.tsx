@@ -110,7 +110,7 @@ function App() {
           </a>
           <div className="footer-line">
             <Brand href="#inicio" />
-            <a href="#inicio">Voltar ao início ↑</a>
+            <a href="#inicio">Voltar ao início <Icon name="up" /></a>
           </div>
         </div>
       </footer>

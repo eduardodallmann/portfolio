@@ -110,8 +110,8 @@ export function Projects() {
                 <div className="transfer-graphic">
                   <div className="bank-card back-card" />
                   <div className="bank-card front-card">
-                    <span className="chip" />
-                    <b>↗</b>
+                    <Icon name="chip" className="chip" />
+                    <Icon name="arrow" />
                     <strong>•••• &nbsp; •••• &nbsp; 1042</strong>
                   </div>
                 </div>

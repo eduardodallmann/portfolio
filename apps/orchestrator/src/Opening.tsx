@@ -39,12 +39,10 @@ function PhoneStatus() {
     <div className="phone-status">
       <time dateTime={time}>{time}</time>
       <i className="phone-camera" />
-      <svg className="phone-indicators" viewBox="0 0 64 16" aria-hidden="true">
-        <path d="M0 11h4v5H0z M7 8h4v8H7z M14 4h4v12h-4z M21 0h4v16h-4z" />
-        <rect x="34" y="1" width="26" height="14" rx="3" />
-        <rect x="54" y="4" width="3" height="8" rx="1" fill="var(--ink)" />
-        <rect x="61" y="5" width="3" height="6" rx="1" />
-      </svg>
+      <span className="phone-indicators">
+        <Icon name="signal" />
+        <Icon name="battery" />
+      </span>
     </div>
   )
 }

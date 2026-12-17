@@ -1,3 +1,7 @@
+import { icons, type IconName } from './icons'
+
+export type { IconName } from './icons'
+
 export class PortfolioTag extends HTMLElement {
   constructor() {
     super()
@@ -20,30 +24,20 @@ export class PortfolioCard extends HTMLElement {
   }
 }
 
-const symbols = {
-  arrow: '<path d="M5 19 19 5M6 5h13v13"/>',
-  down: '<path d="M12 4v15m-6-6 6 6 6-6"/>',
-  download: '<path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/>',
-  code: '<path d="m7 7-5 5 5 5m10-10 5 5-5 5M14 4l-4 16"/>',
-  education: '<path d="m2 9 10-5 10 5-10 5L2 9Zm4 2v6c3 3 9 3 12 0v-6m4-2v7"/>',
-  work: '<rect x="3" y="7" width="18" height="14" rx="2"/><path d="M8 7V4h8v3M3 12c4 3 14 3 18 0m-9 0v3"/>',
-  mail: '<rect x="2" y="4" width="20" height="16" rx="2"/><path d="m3 6 9 7 9-7"/>',
-  menu: '<path d="M3 7h18M3 12h18M3 17h18"/>',
-  close: '<path d="m5 5 14 14M19 5 5 19"/>',
-  react:
-    '<g stroke-width="1.35"><ellipse cx="12" cy="12" rx="11" ry="4.2"/><ellipse cx="12" cy="12" rx="11" ry="4.2" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="11" ry="4.2" transform="rotate(120 12 12)"/></g><circle cx="12" cy="12" r="1.8" fill="currentColor" stroke="none"/>',
-} as const
-
-export type IconName = keyof typeof symbols
-
 export class PortfolioIcon extends HTMLElement {
   static observedAttributes = ['name']
   private graphic = this.attachShadow({ mode: 'open' })
 
   attributeChangedCallback() {
     const name = this.getAttribute('name') as IconName
-    this.graphic.innerHTML = `<style>:host{display:inline-flex;width:1.1em;height:1.1em;flex:none}svg{width:100%;height:100%}</style>
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${Object.hasOwn(symbols, name) ? symbols[name] : ''}</svg>`
+    const svg = Object.hasOwn(icons, name) ? icons[name] : ''
+    this.graphic.innerHTML = `
+      <style>
+        :host { display:inline-flex;width:1.1em;height:1.1em;flex:none }
+        span { display:contents;fill:currentColor }
+        svg { width:100%;height:100% }
+      </style>
+      <span aria-hidden="true">${svg}</span>`
   }
 }
 

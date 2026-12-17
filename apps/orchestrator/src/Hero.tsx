@@ -21,14 +21,14 @@ function Portrait() {
           fetchPriority="high"
         />
       </div>
-      <i className="cross cross-top" />
-      <i className="cross cross-bottom" />
+      <Icon name="plus" className="cross cross-top" />
+      <Icon name="plus" className="cross cross-bottom" />
       <div className="float-tag react-tag">
         <Icon name="react" />
         React
       </div>
       <div className="float-tag ts-tag">
-        <b>TS</b>TypeScript
+        <Icon name="typescript" /> TypeScript
       </div>
       <span className="code-tile">
         <Icon name="code" />
@@ -46,7 +46,7 @@ export function Hero({ profile, failed, id }: HeroProps) {
       <div className="hero-inner wrap">
         <div className="hero-copy">
           <p className="availability">
-            <i /> Disponível para projetos
+            <Icon name="dot" /> Disponível para projetos
           </p>
           <h1>
             {first}
@@ -94,14 +94,15 @@ export function Hero({ profile, failed, id }: HeroProps) {
 }
 
 const stack = [
-  'React',
-  'TypeScript',
-  'Node.js',
-  'Angular',
-  'NestJS',
-  'JavaScript',
-  'CSS',
-]
+  ['React', 'react'],
+  ['TypeScript', 'typescript'],
+  ['Node.js', 'nodejs'],
+  ['Angular', 'angular'],
+  ['NestJS', 'nestjs'],
+  ['JavaScript', 'javascript'],
+  ['CSS', 'css'],
+] as const
+
 function StackStrip() {
   return (
     <div className="strip">
@@ -112,10 +113,10 @@ function StackStrip() {
             key={copy}
             aria-hidden={copy > 0 || undefined}
           >
-            {stack.map((name) => (
-              <span key={name}>
-                {name}
-                <i aria-hidden="true">✳</i>
+            {stack.map(([label, icon]) => (
+              <span key={icon}>
+                <Icon name={icon} />
+                {label}
               </span>
             ))}
           </div>
