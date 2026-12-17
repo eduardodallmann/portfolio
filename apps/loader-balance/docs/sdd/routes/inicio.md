@@ -1,6 +1,6 @@
-# Simulador Loader Balance
+# Distribuição de tráfego
 
-A rota individual e a montagem federada oferecem as mesmas duas abas. O estado pertence à instância do microfront, permanece ao trocar de aba e reinicia ao recarregar a página. A simulação funciona inteiramente no navegador com IPs fictícios.
+No portfólio, o projeto se chama **Testes A/B e liberação progressiva**. O simulador se apresenta como **Distribuição de tráfego**. A rota individual e a montagem federada oferecem as mesmas duas abas. O estado pertence à instância do microfront, permanece ao trocar de aba e reinicia ao recarregar a página. A simulação funciona inteiramente no navegador com IPs fictícios.
 
 As duas abas reservam a altura da mais alta para a largura disponível. Só o painel selecionado fica visível e interativo. Mudar de aba interrompe um percurso em andamento e preserva o destino destacado.
 

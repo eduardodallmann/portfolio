@@ -1,3 +1,7 @@
+import pix from 'simple-icons/icons/pix.svg?raw'
+import receipt from '@tabler/icons/outline/receipt.svg?raw'
+import check from '@tabler/icons/outline/check.svg?raw'
+import bell from '@tabler/icons/outline/bell.svg?raw'
 import arrow from '@tabler/icons/outline/arrow-up-right.svg?raw'
 import up from '@tabler/icons/outline/arrow-up.svg?raw'
 import down from '@tabler/icons/outline/arrow-down.svg?raw'
@@ -26,6 +30,8 @@ export const icons = {
   angular,
   arrow,
   battery,
+  bell,
+  check,
   chip,
   close,
   code,
@@ -39,8 +45,10 @@ export const icons = {
   menu,
   nestjs,
   nodejs,
+  pix,
   plus,
   react,
+  receipt,
   route,
   signal,
   typescript,

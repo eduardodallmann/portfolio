@@ -58,8 +58,11 @@
   background: #f8f9f4;
   color: #18241f;
 }
-.project-demo > :is([role='status'], [role='alert']),
 [data-project='bank-value-transfers'] .project-demo {
+  width: 100%;
+  background: transparent;
+}
+.project-demo > :is([role='status'], [role='alert']) {
   padding: 20px;
 }
 @media (max-width: 670px) {

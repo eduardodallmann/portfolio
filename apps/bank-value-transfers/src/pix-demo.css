@@ -1,0 +1,191 @@
+@scope (.pix-wallets) {
+  :scope {
+    display: block;
+    max-width: 470px;
+    margin-inline: auto;
+    color: #20231e;
+    font: 15px/1.35 'DM Sans', system-ui, sans-serif;
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  h4, h5, p, dl, dd { margin: 0; }
+  button, input { color: inherit; font: inherit; }
+  button { cursor: pointer; }
+  button:focus-visible, input:focus-visible { outline: 3px solid #2765c1; outline-offset: 2px; }
+  .switcher {
+    display: flex;
+    width: fit-content;
+    max-width: 100%;
+    margin: 0 auto 6px;
+    padding: 4px;
+    border: 1px solid #b4adbf;
+    border-radius: 24px;
+    background: #eae6f0;
+  }
+  .switcher button {
+    padding: 8px 13px;
+    background: transparent;
+    border: 0;
+    border-radius: 20px;
+    color: #454052;
+    font-size: 13px;
+    font-weight: 650;
+  }
+  .switcher [aria-pressed='true'] { background: #302738; color: #fff; }
+  .deck {
+    display: grid;
+    isolation: isolate;
+    justify-items: center;
+    padding-block: 52px 10px;
+  }
+  .device {
+    --accent: #cbb9f7;
+    --deep: #352447;
+    grid-area: 1 / 1;
+    position: relative;
+    display: flex;
+    width: min(80%, 310px);
+    padding: 7px;
+    border: 2px solid #726b7a;
+    border-radius: 34px;
+    background: linear-gradient(125deg, #443e48, #151317 40%, #322f35);
+    box-shadow: inset 0 0 0 2px #201d24, 4px 10px 18px #24173333;
+    transform: translate(17%, -32px) rotate(5deg) scale(.94);
+    z-index: 0;
+  }
+  .device.recipient { --accent: #acdcca; --deep: #173f38; }
+  .device.front { z-index: 1; transform: translateX(-8%); }
+  .device::after {
+    content: '';
+    position: absolute;
+    top: 15px;
+    left: 50%;
+    width: 48px;
+    height: 8px;
+    transform: translateX(-50%);
+    background: #171419;
+    border-radius: 12px;
+    pointer-events: none;
+  }
+  .bring-forward { position: absolute; inset: 0; border: 0; border-radius: inherit; background: transparent; }
+  .screen {
+    width: 100%;
+    min-height: 460px;
+    overflow: hidden;
+    border-radius: 25px;
+    background: #faf9f6;
+  }
+  .wallet-head {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    padding: 25px 18px 16px;
+    color: var(--deep);
+    background: var(--accent);
+  }
+  .wallet-head::after {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    right: -72px;
+    bottom: -100px;
+    width: 215px;
+    height: 215px;
+    border-radius: 35%;
+    transform: rotate(35deg);
+    border: 1px solid currentColor;
+    opacity: .18;
+    box-shadow: 0 0 0 12px var(--accent), 0 0 0 13px currentColor, 0 0 0 25px var(--accent), 0 0 0 26px currentColor;
+  }
+  .brand { display: flex; align-items: center; gap: 6px; font-size: 18px; font-weight: 750; }
+  pf-icon { display: inline-flex; }
+  .brand small { margin-left: auto; font: 600 11px/1.3 system-ui, sans-serif; }
+  h4 { margin: 14px 0 8px; font-size: 22px; line-height: 1.08; letter-spacing: -.045em; }
+  .balance-label, .payee small, .field > span:first-child { display: block; color: #55525c; font-size: 12px; }
+  .balance-label { color: inherit; }
+  .balance, .paid { display: block; font-weight: 720; font-size: 27px; letter-spacing: -.055em; }
+  .body { display: grid; gap: 12px; padding: 16px 18px 20px; }
+  h5 { font-size: 20px; letter-spacing: -.04em; line-height: 1.2; }
+  .payee { display: flex; align-items: center; gap: 9px; }
+  .avatar, .stamp {
+    display: inline-grid;
+    place-items: center;
+    width: 35px;
+    height: 35px;
+    border-radius: 12px;
+    background: #d6eee3;
+    color: #234e44;
+    font-size: 13px;
+    font-weight: 700;
+  }
+  .field > span:first-child { margin-bottom: 4px; }
+  .amount {
+    display: flex;
+    gap: 8px;
+    align-items: baseline;
+    padding-bottom: 4px;
+    border-bottom: 1px solid #a59aad;
+    color: #5b486b;
+  }
+  .amount input { width: 100%; min-width: 0; border: 0; background: transparent; font-size: 25px; font-weight: 650; }
+  .presets { display: flex; flex-wrap: wrap; gap: 5px; }
+  .presets button { padding: 5px 10px; border: 1px solid #c5bfca; background: #fff; border-radius: 16px; font-size: 12px; }
+  .primary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 11px 14px;
+    border: 0;
+    border-radius: 11px;
+    color: white;
+    background: var(--deep);
+    font-size: 14px;
+    font-weight: 650;
+  }
+  .primary:hover { filter: brightness(1.22); }
+  .error { color: #96263e; font-size: 13px; }
+  .paper, .notification, .empty {
+    display: grid;
+    justify-items: start;
+    gap: 4px;
+    padding: 14px;
+    background: #fff;
+    border: 1px solid #dfdce2;
+    border-radius: 14px;
+  }
+  .paper .stamp { margin-bottom: 4px; border-radius: 50%; }
+  dl { width: 100%; margin-top: 7px; padding-top: 7px; border-top: 1px dashed #b7adb9; }
+  dl > div { display: flex; justify-content: space-between; gap: 6px; padding: 2px 0; font-size: 12px; }
+  dt { color: #625b67; }
+  dd { text-align: right; }
+  .notification { background: #edf7f1; border-color: #bbd6c8; }
+  .notification small { margin-top: 8px; color: #44594f; }
+  .empty { gap: 8px; padding-block: 20px; }
+  .empty pf-icon { color: #396e5d; font-size: 22px; }
+  .empty p { color: #546057; font-size: 13px; }
+  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  @media (prefers-reduced-motion: no-preference) {
+    .device { transition: transform .55s cubic-bezier(.22,.75,.2,1), z-index 0s .14s; }
+    .notification { animation: pix-arrive .4s ease-out both; }
+  }
+  @media (max-width: 670px) {
+    :scope { padding: 10px; border-radius: 18px; background: #e7e2ed; }
+    .switcher { width: 100%; margin-bottom: 10px; }
+    .switcher button { flex: 1; }
+    .deck { padding: 0; }
+    .device, .device.front {
+      width: 100%;
+      padding: 0;
+      border: 0;
+      background: none;
+      box-shadow: none;
+      transform: none;
+      transition: none;
+    }
+    .device:not(.front) { visibility: hidden; }
+    .device::after, .bring-forward { display: none; }
+    .screen { border-radius: 12px; min-height: 0; }
+    .wallet-head { padding-top: 16px; }
+  }
+}
+@keyframes pix-arrive { from { opacity: .25; transform: translateY(-9px); } }

@@ -1,0 +1,83 @@
+<section class="pix-wallets" aria-label="Simulação de Pix entre duas contas">
+  <div class="switcher" role="group" aria-label="Escolher conta">
+    @for (account of accounts; track account.id) {
+      <button type="button" [attr.data-account]="account.id" [attr.aria-pressed]="active() === account.id"
+        (click)="showAccount(account.id)">Conta de {{ account.first }}</button>
+    }
+  </div>
+  <div class="deck">
+    @for (account of accounts; track account.id) {
+      <div class="device" [class.front]="active() === account.id" [class.recipient]="account.id === 'recipient'">
+        <section class="screen" [inert]="active() !== account.id" [attr.aria-label]="'Carteira de ' + account.name">
+          <div class="wallet-head">
+            <div class="brand"><pf-icon name="pix" /> Pix <small>Simulação</small></div>
+            <h4 #heading tabindex="-1">{{ account.name }}</h4>
+            <span class="balance-label">Saldo disponível</span>
+            <strong class="balance">{{ money(account.initialBalance + (account.id === 'sender' ? -totalSent() : totalSent())) }}</strong>
+          </div>
+          @if (account.id === 'sender') {
+            @if (composing()) {
+              <form class="body" (submit)="send($event, heading, amount)">
+                <h5>Enviar Pix</h5>
+                <div class="payee"><span class="avatar" aria-hidden="true">MR</span>
+                  <div><small>Para</small><strong>Miguel Reis</strong></div>
+                </div>
+                <label class="field"><span>Valor da transferência</span>
+                  <span class="amount"><span>R$</span><input #amount type="text" inputmode="decimal" autocomplete="off"
+                    [value]="draft()" (input)="edit(amount.value)" [attr.aria-invalid]="!!error()" /></span>
+                </label>
+                <div class="presets" aria-label="Valores sugeridos" role="group">
+                  @for (preset of presets; track preset) {
+                    <button type="button" (click)="edit(preset + ',00')">R$ {{ preset }}</button>
+                  }
+                </div>
+                @if (error()) { <p role="alert" class="error">{{ error() }}</p> }
+                <button type="submit" class="primary">Enviar Pix <pf-icon name="arrow" /></button>
+              </form>
+            } @else if (receipt(); as payment) {
+              <div class="body">
+                <div class="paper">
+                  <span class="stamp"><pf-icon name="check" /></span>
+                  <h5>Comprovante de Pix</h5>
+                  <strong class="paid">{{ money(payment.amount) }}</strong>
+                  <dl>
+                    <div><dt>De</dt><dd>Clara Lima</dd></div>
+                    <div><dt>Para</dt><dd>Miguel Reis</dd></div>
+                    <div><dt>Data</dt><dd>{{ payment.date }}</dd></div>
+                    <div><dt>Referência</dt><dd>{{ payment.reference }}</dd></div>
+                  </dl>
+                </div>
+                @if (delivered()) {
+                  <button type="button" class="primary" (click)="newPayment()">Novo Pix <pf-icon name="plus" /></button>
+                }
+              </div>
+            }
+          } @else {
+            <div class="body">
+              <h5>Notificações</h5>
+              @if (delivered() && receipt(); as payment) {
+                <div class="notification">
+                  <span class="stamp"><pf-icon name="bell" /></span>
+                  <strong>Pix recebido</strong>
+                  <b class="paid">+ {{ money(payment.amount) }}</b>
+                  <span>De Clara Lima</span>
+                  <small>{{ payment.date }} · {{ payment.reference }}</small>
+                </div>
+                <button type="button" class="primary" (click)="viewReceipt()">Ver comprovante <pf-icon name="receipt" /></button>
+              } @else {
+                <div class="empty"><pf-icon name="bell" /><strong>Aguardando um Pix</strong>
+                  <p>Envie um valor pela conta da Clara para ver o recebimento aqui.</p>
+                </div>
+              }
+            </div>
+          }
+        </section>
+        @if (active() !== account.id) {
+          <button class="bring-forward" type="button" tabindex="-1" [attr.aria-label]="'Trazer conta de ' + account.first + ' para frente'"
+            (click)="showAccount(account.id)"></button>
+        }
+      </div>
+    }
+  </div>
+  <p class="sr-only" role="status">{{ announcement() }}</p>
+</section>

@@ -6,21 +6,21 @@ import './projects.css'
 const projects = [
   {
     id: 'loader-balance',
-    title: 'Loader Balance',
+    title: 'Testes A/B e liberação progressiva',
     stack: 'React',
     description: [
-      'O Loader Balance decide qual versão de uma experiência cada visitante recebe. A escolha pode seguir uma proporção de tráfego ou uma regra de acesso por grupo.',
-      'Em um teste A/B de uma landing page, por exemplo, você pode destinar 30% dos visitantes à versão B. A cada novo IP, o sistema consulta a contagem de cada versão para manter a divisão próxima da meta. Quem volta com o mesmo IP continua na versão que viu primeiro.',
-      'Para lançar um recurso aos poucos, a empresa pode liberar o acesso a uma estrutura comercial por vez. O cliente já pertence a um desses grupos pelo cadastro. Na demonstração, estados brasileiros representam esses grupos. Habilite um estado e veja o que muda para quem está nele.',
+      'Na empresa em que trabalhei, precisávamos comparar versões de uma página e lançar funcionalidades com segurança. Ajudei a construir uma solução para testar novidades com um grupo de clientes antes de ampliar o acesso.',
+      'Recriei essas decisões em React. Distribua os visitantes entre A e B e volte com o mesmo IP para conferir a versão atribuída. Depois, libere uma funcionalidade por estado e acompanhe a experiência de cada grupo de clientes.',
     ],
     load: () => import('balance/mount'),
   },
   {
     id: 'bank-value-transfers',
-    title: 'Bank Value Transfers',
+    title: 'Pix entre duas contas',
     stack: 'Angular',
     description: [
-      'Consulte transferências concluídas e acompanhe o valor, o destinatário e a referência de cada operação.',
+      'Participei do desenvolvimento do Pix em um grande banco tradicional. Construí interfaces em Angular para a jornada de transferências do aplicativo, trabalhando em uma arquitetura de microfrontends.',
+      'Neste portfólio, recriei os dois lados de um Pix. Envie um valor pela conta da Clara, confira o comprovante e acompanhe a notificação na conta do Miguel. As duas contas são fictícias e a simulação acontece no navegador.',
     ],
     load: () => import('transfers/mount'),
   },
@@ -80,9 +80,13 @@ export function Projects() {
               ))}
             </div>
             <div className="project-stage">
-              <PhoneFrame className="project-phone">
+              {project.id === 'bank-value-transfers' ? (
                 <Demo project={project} />
-              </PhoneFrame>
+              ) : (
+                <PhoneFrame className="project-phone">
+                  <Demo project={project} />
+                </PhoneFrame>
+              )}
             </div>
           </article>
         ))}

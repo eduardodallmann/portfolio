@@ -12,9 +12,9 @@ Os cartões de experiência, os marcadores de tecnologia, os títulos de seção
 
 Entre a apresentação e a seção Sobre, as marcas de React, TypeScript, Node.js, Angular, NestJS, JavaScript e CSS acompanham seus nomes e deslizam lentamente para a esquerda. A sequência se repete a cada 60 segundos, com velocidade constante e sem salto na emenda. Quando o visitante prefere movimento reduzido, a faixa fica estática.
 
-Em Projetos, cada descrição acompanha uma instância interativa do respectivo microfront. No desktop, Loader Balance (React) tem texto à esquerda e o mesmo componente de celular da abertura à direita. Bank Value Transfers (Angular) inverte essa ordem. Os próximos projetos alternam pelo índice na lista. Até 670 px, o texto aparece primeiro e a demonstração em seguida, sem moldura, barra de status ou indicador inferior.
+Em Projetos, cada descrição acompanha uma instância interativa do respectivo microfront. No desktop, Testes A/B e liberação progressiva (React) tem texto à esquerda e o mesmo componente de celular da abertura à direita. Pix entre duas contas (Angular) inverte essa ordem e apresenta dois celulares sobrepostos. Os próximos projetos alternam pelo índice na lista. Até 670 px, o texto aparece primeiro e a demonstração em seguida, sem moldura, barra de status ou indicador inferior.
 
-A descrição do Loader Balance explica como a contagem de visitantes únicos orienta a distribuição de tráfego, como o IP mantém a versão em visitas seguintes e como o cadastro em uma estrutura comercial permite liberar um recurso por etapas. A simulação usa estados brasileiros para representar essas estruturas.
+Os textos apresentam a experiência de Eduardo em primeira pessoa. O primeiro projeto descreve a necessidade de comparar versões e liberar funcionalidades por grupo na empresa em que trabalhou. O segundo contextualiza sua participação no desenvolvimento do Pix em Angular e microfrontends em um grande banco tradicional. O visitante experimenta o envio e o recebimento em duas contas fictícias.
 
 Cada demonstração indica o carregamento do seu módulo federado e sinaliza falha de importação ou montagem no próprio espaço. Redimensionar a página ou navegar entre as seções preserva as instâncias e o estado das simulações.
 

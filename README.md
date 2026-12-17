@@ -1,6 +1,6 @@
 # Portfólio de Eduardo Dallmann
 
-Portfólio frontend e fullstack com dois projetos interativos. O orquestrador carrega cada demonstração por Module Federation. A API NestJS fornece os dados fictícios de apresentação e transferências.
+Portfólio frontend e fullstack com dois projetos interativos. O orquestrador carrega cada demonstração por Module Federation. O perfil vem da API NestJS. As demonstrações de distribuição de tráfego e de Pix funcionam inteiramente no navegador.
 
 ## Rodar localmente
 
@@ -17,8 +17,8 @@ Abra [o portfólio](http://localhost:3000) e navegue até Projetos. Os microfron
 | --- | --- | --- |
 | orchestrator | http://localhost:3000 | Perfil e apresentação das demonstrações em React |
 | loader-balance | http://localhost:4000 | Simulação local de teste A/B e liberação por estado em React |
-| bank-value-transfers | http://localhost:5000 | Transferências em Angular |
-| api | http://localhost:9000/api/profile | Perfil e transferências em JSON |
+| bank-value-transfers | http://localhost:5000 | Simulação local de Pix entre duas contas em Angular |
+| api | http://localhost:9000/api/profile | Perfil e amostras estáticas em JSON |
 
 Ao rodar `pnpm dev` na raiz, o workspace encerra os processos que estiverem escutando nas quatro portas antes de iniciar os serviços. Isso inclui processos de outros projetos. A execução individual com `pnpm --filter` deixa o gerenciamento da porta com a aplicação.
 

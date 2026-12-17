@@ -10,6 +10,7 @@ export default defineConfig(({ mode }) => ({
     federation({
       name: 'transfers',
       filename: 'remoteEntry.js',
+      bundleAllCSS: true,
       exposes: { './mount': './src/mount.ts' },
       dts: false,
     }),

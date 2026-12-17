@@ -16,12 +16,12 @@ function LoaderBalance() {
   const [selected, setSelected] = useState(0)
 
   return (
-    <section className="loader-balance" aria-label="Simulador Loader Balance">
+    <section className="loader-balance" aria-label="Simulador de distribuição de tráfego">
       <div className="loader-balance-brand">
         <span>
           <Icon name="route" />
         </span>
-        Loader Balance
+        Distribuição de tráfego
       </div>
       <div className="loader-balance-tabs" role="tablist" aria-label="Modo da simulação">
         {tabs.map(({ label }, index) => (
