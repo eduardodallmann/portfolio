@@ -4,6 +4,8 @@ A rota individual e a montagem federada oferecem as mesmas duas abas. O estado p
 
 As duas abas reservam a altura da mais alta para a largura disponível. Só o painel selecionado fica visível e interativo. Mudar de aba interrompe um percurso em andamento e preserva o destino destacado.
 
+Nas duas abas, a linha do destino escolhido aparece sobre as linhas neutras desde a origem até o destino, inclusive no trecho comum antes da bifurcação.
+
 ## Balanceamento
 
 O controle começa em 50/50 e aceita percentuais inteiros de 0 a 100. **Novo visitante** gera um IP e o atribui à versão que aproxima os totais de visitantes únicos da proporção escolhida. Nos extremos, todos os novos IPs seguem para a versão com 100%. Mudar a proporção mantém as atribuições existentes.

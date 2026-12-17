@@ -47,16 +47,19 @@ export function RouteBoard({
         preserveAspectRatio="none"
         aria-hidden="true"
       >
-        {routes.map((path, index) => (
-          <path key={path} d={path} className={index === active ? 'route-active' : ''} />
+        {routes.map((path) => (
+          <path key={path} d={path} />
         ))}
         {active !== undefined && (
-          <circle
-            ref={packet}
-            r="4"
-            className="loader-balance-packet"
-            style={{ offsetPath: `path('${routes[active]}')` }}
-          />
+          <>
+            <path d={routes[active]} className="route-active" />
+            <circle
+              ref={packet}
+              r="4"
+              className="loader-balance-packet"
+              style={{ offsetPath: `path('${routes[active]}')` }}
+            />
+          </>
         )}
       </svg>
       <div className="loader-balance-destinations">
