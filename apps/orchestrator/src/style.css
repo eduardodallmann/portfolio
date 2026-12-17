@@ -348,6 +348,8 @@ h1 {
 }
 .strip-group {
   flex: none;
+  min-width: 50%;
+  justify-content: space-around;
 }
 .strip-group span {
   white-space: nowrap;
@@ -753,5 +755,13 @@ footer {
 @media (prefers-reduced-motion: no-preference) {
   html {
     scroll-behavior: smooth;
+  }
+  .strip-group {
+    animation: strip-scroll 60s linear infinite;
+  }
+}
+@keyframes strip-scroll {
+  to {
+    transform: translateX(-100%);
   }
 }

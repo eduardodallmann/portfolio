@@ -6,6 +6,8 @@ A abertura consulta `GET /api/profile` para nome, atuação e introdução. Dura
 
 Os cartões de experiência e projeto, os marcadores de tecnologia, os títulos de seção, os ícones e os estilos de ação usam a biblioteca compartilhada. A faixa de tecnologias, o retrato e as ilustrações dos projetos pertencem à composição do portfólio.
 
+Entre a apresentação e a seção Sobre, os nomes das tecnologias deslizam lentamente para a esquerda. A sequência se repete a cada 60 segundos, com velocidade constante e sem salto na emenda. Quando o visitante prefere movimento reduzido, a faixa fica estática.
+
 Em Projetos, os cartões identificam Loader Balance (React) e Bank Value Transfers (Angular). O painel abaixo começa com Loader Balance. Ver demonstração leva o foco e a rolagem ao painel. Trocar a seleção desmonta a instância anterior e inicia o import federado. O painel indica conexão durante a montagem e mostra uma mensagem se a importação ou montagem falhar. Os dois cartões continuam disponíveis.
 
 ## Conteúdo provisório
