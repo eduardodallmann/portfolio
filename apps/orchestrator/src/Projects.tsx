@@ -24,6 +24,17 @@ const projects = [
     ],
     load: () => import('transfers/mount'),
   },
+  {
+    id: 'modular-landing',
+    title: 'Landing pages para múltiplas marcas e países',
+    stack: 'Vite · React · TypeScript',
+    description: [
+      'Ao desenvolver landing pages para diferentes mercados, percebi que o idioma, a identidade visual e até a ordem dos argumentos de campanha variavam. Manter uma cópia por país obrigaria a equipe a repetir a mesma correção em várias páginas.',
+      'Desenvolvi uma base modular em que cada campanha define a identidade da marca, o conteúdo local e a ordem das seções. Essa estrutura atende a sete países. Cada mercado pode adaptar sua página, e uma correção no componente beneficia todos que o utilizam.',
+      'Separei o conteúdo da interface por meio de um contrato tipado. Para integrar um sistema de gestão de conteúdo (CMS), a equipe mapeia os campos do fornecedor para esse contrato e reaproveita os componentes já testados.',
+    ],
+    load: () => import('landing/mount'),
+  },
 ]
 
 function Demo({ project }: { project: (typeof projects)[number] }) {

@@ -1,6 +1,12 @@
-export function remoteBase(mode: string, app: 'loader-balance' | 'bank-value-transfers') {
+const remotePorts = {
+  'loader-balance': 4000,
+  'bank-value-transfers': 5000,
+  'modular-landing': 5100,
+}
+
+export function remoteBase(mode: string, app: keyof typeof remotePorts) {
   if (mode === 'portfolio') return `/${app}/`
-  return app === 'loader-balance' ? 'http://localhost:4000/' : 'http://localhost:5000/'
+  return `http://localhost:${remotePorts[app]}/`
 }
 
 export function localServer(port: number) {
@@ -8,7 +14,7 @@ export function localServer(port: number) {
     port,
     strictPort: true,
     origin: `http://localhost:${port}`,
-    cors: { origin: /^http:\/\/localhost:(3000|4000|5000)$/ },
+    cors: { origin: /^http:\/\/localhost:(3000|4000|5000|5100)$/ },
     proxy: { '/api': `http://127.0.0.1:${process.env.API_PORT ?? 9000}` },
   }
 }

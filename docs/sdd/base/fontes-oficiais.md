@@ -4,9 +4,9 @@ Use o `llms.txt` da tecnologia afetada para localizar o guia ou a referência de
 
 | Tecnologia | Quando consultar neste portfólio | Índice oficial |
 | --- | --- | --- |
-| Vite | Configuração dos servidores, proxy de `/api`, plugins e build dos três frontends. | [Vite 8](https://v8.vite.dev/llms.txt) |
+| Vite | Configuração dos servidores, proxy de `/api`, plugins e build dos frontends. | [Vite 8](https://v8.vite.dev/llms.txt) |
 | Angular | Templates, signals, ciclo de vida de `bank-value-transfers` e projeção de conteúdo em `ui-angular`. | [Angular 22.3](https://raw.githubusercontent.com/angular/angular/22.3.x/adev/src/llms.txt) |
-| React | Efeitos no orquestrador, montagem e desmontagem de `loader-balance` e composição em `ui-react`. | [React](https://react.dev/llms.txt) |
+| React | Efeitos no orquestrador, montagem e desmontagem dos remotes React e composição em `ui-react`. | [React](https://react.dev/llms.txt) |
 | NestJS | Inicialização da API, módulos e rotas HTTP do controlador. | [NestJS](https://docs.nestjs.com/llms.txt) |
 | Vercel | Projetos do monorepo, build estático, função NestJS e encaminhamento de `/api`. | [Vercel](https://vercel.com/llms.txt) |
 | Tabler Icons | Escolher ícones de ações, navegação e indicadores da interface. | [Catálogo de ícones](https://tabler.io/icons) · [Índice `llms.txt`](https://docs.tabler.io/llms.txt) · [Documentação](https://docs.tabler.io/icons) |
@@ -31,7 +31,7 @@ Para React e NestJS, os índices acompanham a documentação corrente. Confira a
 
 ## Atualização de dependências
 
-Prefira a versão estável mais recente compatível com o restante do workspace. Consulte `pnpm outdated -r`, confira as faixas de Node.js e das dependências pares e preserve a janela de publicação do pnpm ao renovar o lockfile. Valide a instalação com `pnpm install --frozen-lockfile`, execute `pnpm typecheck` e `pnpm build` e confira as duas demonstrações no orquestrador.
+Prefira a versão estável mais recente compatível com o restante do workspace. Consulte `pnpm outdated -r`, confira as faixas de Node.js e das dependências pares e preserve a janela de publicação do pnpm ao renovar o lockfile. Valide a instalação com `pnpm install --frozen-lockfile`, execute `pnpm typecheck` e `pnpm build` e confira as demonstrações no orquestrador.
 
 O workspace usa TypeScript 6.0.x porque o compilador do Angular 22 exige uma versão anterior à 6.1. Revise essa faixa quando atualizar o Angular. [Compatibilidade oficial](https://angular.dev/reference/versions)
 

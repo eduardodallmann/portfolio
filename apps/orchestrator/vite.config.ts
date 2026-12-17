@@ -14,6 +14,11 @@ export default defineConfig(({ mode }) => ({
           name: 'balance',
           entry: `${remoteBase(mode, 'loader-balance')}remoteEntry.js`,
         },
+        landing: {
+          type: 'module',
+          name: 'landing',
+          entry: `${remoteBase(mode, 'modular-landing')}remoteEntry.js`,
+        },
         transfers: {
           type: 'module',
           name: 'transfers',

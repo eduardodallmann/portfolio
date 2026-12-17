@@ -1,13 +1,13 @@
 import { killPortProcess } from 'kill-port-process'
 
-const frontendPorts = [3000, 4000, 5000]
+const frontendPorts = [3000, 4000, 5000, 5100]
 const apiPort = process.env.API_PORT ?? '9000'
 
 if (!/^\d+$/.test(apiPort) || Number(apiPort) < 1 || Number(apiPort) > 65535) {
   throw new Error('API_PORT deve ser uma porta entre 1 e 65535.')
 }
 if (frontendPorts.includes(Number(apiPort))) {
-  throw new Error('API_PORT deve ser diferente das portas dos frontends (3000, 4000 e 5000).')
+  throw new Error(`API_PORT deve ser diferente das portas dos frontends (${frontendPorts.join(', ')}).`)
 }
 
 const ports = [...frontendPorts, Number(apiPort)]
