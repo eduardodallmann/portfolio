@@ -8,11 +8,13 @@ Ao rolar, a janela se expande até o tamanho natural, a moldura desaparece e o c
 
 A abertura consulta `GET /api/profile` uma única vez e compartilha nome, atuação e introdução entre as telas. Durante a leitura usa o nome e a atuação provisórios e informa o carregamento na introdução. Se a leitura falhar, a introdução informa a indisponibilidade e as demais seções continuam acessíveis. As ações Ver projetos e Baixar CV levam à seção de demonstrações e ao PDF local, respectivamente.
 
-Os cartões de experiência e projeto, os marcadores de tecnologia, os títulos de seção, os ícones e os estilos de ação usam a biblioteca compartilhada. A faixa de tecnologias, o retrato e as ilustrações dos projetos pertencem à composição do portfólio.
+Os cartões de experiência, os marcadores de tecnologia, os títulos de seção, os ícones e os estilos de ação usam a biblioteca compartilhada. A faixa de tecnologias e o retrato pertencem à composição do portfólio.
 
 Entre a apresentação e a seção Sobre, as marcas de React, TypeScript, Node.js, Angular, NestJS, JavaScript e CSS acompanham seus nomes e deslizam lentamente para a esquerda. A sequência se repete a cada 60 segundos, com velocidade constante e sem salto na emenda. Quando o visitante prefere movimento reduzido, a faixa fica estática.
 
-Em Projetos, os cartões identificam Loader Balance (React) e Bank Value Transfers (Angular). O painel abaixo começa com Loader Balance. Ver demonstração leva o foco e a rolagem ao painel. Trocar a seleção desmonta a instância anterior e inicia o import federado. O painel indica conexão durante a montagem e mostra uma mensagem se a importação ou montagem falhar. Os dois cartões continuam disponíveis.
+Em Projetos, cada descrição acompanha uma instância interativa do respectivo microfront. No desktop, Loader Balance (React) tem texto à esquerda e o mesmo componente de celular da abertura à direita. Bank Value Transfers (Angular) inverte essa ordem. Os próximos projetos alternam pelo índice na lista. Até 670 px, o texto aparece primeiro e a demonstração em seguida, sem moldura, barra de status ou indicador inferior.
+
+Cada demonstração indica o carregamento do seu módulo federado e sinaliza falha de importação ou montagem no próprio espaço. Redimensionar a página ou navegar entre as seções preserva as instâncias e o estado das simulações.
 
 ## Conteúdo provisório
 

@@ -1,0 +1,50 @@
+.phone-device {
+  width: 424px;
+  padding: 9px;
+  border: 2px solid #979c90;
+  border-radius: 47px;
+  background: linear-gradient(135deg, #41453c, #0b0d0b 28%, #454a40 67%, #131611);
+  box-shadow: inset 0 0 0 3px #22251f, 7px 15px 32px #05080566;
+}
+.phone-glass {
+  overflow: hidden;
+  border: 2px solid #050604;
+  border-radius: 36px;
+  background: var(--ink);
+}
+.phone-status {
+  position: relative;
+  height: 34px;
+  padding: 4px 25px 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.phone-status time {
+  font: 700 clamp(16px, calc(11px / var(--phone-scale, 1)), 38px) / 1 Arial, sans-serif;
+  font-variant-numeric: tabular-nums;
+  color: #fff;
+}
+.phone-camera {
+  position: absolute;
+  top: 7px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 78px;
+  height: 19px;
+  border-radius: 20px;
+  background: #050604;
+}
+.phone-indicators {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  font-size: 27px;
+}
+.home-indicator {
+  width: 88px;
+  height: 4px;
+  margin: 9px auto;
+  border-radius: 3px;
+  background: #a9b09e;
+}

@@ -1,6 +1,6 @@
 # Portfólio de Eduardo Dallmann
 
-Portfólio frontend e fullstack com dois projetos interativos. O orquestrador carrega cada demonstração por Module Federation. A API NestJS fornece os dados fictícios de apresentação, tráfego e transferências.
+Portfólio frontend e fullstack com dois projetos interativos. O orquestrador carrega cada demonstração por Module Federation. A API NestJS fornece os dados fictícios de apresentação e transferências.
 
 ## Rodar localmente
 
@@ -11,14 +11,14 @@ pnpm install --frozen-lockfile
 pnpm dev
 ```
 
-Abra [o portfólio](http://localhost:3000) e escolha um projeto. Os microfronts também abrem individualmente.
+Abra [o portfólio](http://localhost:3000) e navegue até Projetos. Os microfronts também abrem individualmente.
 
 | Aplicação | Endereço local | Responsabilidade |
 | --- | --- | --- |
-| orchestrator | http://localhost:3000 | Perfil e seleção das demonstrações em React |
-| loader-balance | http://localhost:4000 | Distribuição de tráfego em React |
+| orchestrator | http://localhost:3000 | Perfil e apresentação das demonstrações em React |
+| loader-balance | http://localhost:4000 | Simulação local de teste A/B e liberação por estado em React |
 | bank-value-transfers | http://localhost:5000 | Transferências em Angular |
-| api | http://localhost:9000/api/profile | Dados JSON dos três fronts |
+| api | http://localhost:9000/api/profile | Perfil e transferências em JSON |
 
 Ao rodar `pnpm dev` na raiz, o workspace encerra os processos que estiverem escutando nas quatro portas antes de iniciar os serviços. Isso inclui processos de outros projetos. A execução individual com `pnpm --filter` deixa o gerenciamento da porta com a aplicação.
 
@@ -45,7 +45,7 @@ Os dois projetos estão conectados ao repositório GitHub `eduardodallmann/portf
 
 Os projetos usam Node.js 26.x. O Corepack está habilitado em Production e Preview (`ENABLE_EXPERIMENTAL_COREPACK=1`) para usar o pnpm de `package.json`. A API inclui os arquivos do workspace externos ao seu Root Directory para resolver o lockfile e os pacotes locais.
 
-O [vercel.json da raiz](vercel.json) define o build estático e encaminha `/api/*` ao domínio de produção da API, inclusive em previews do front. O [vercel.json da API](apps/api/vercel.json) seleciona o preset NestJS. Para verificar uma publicação, abra o perfil e alterne entre os dois projetos conforme o [roteiro de navegação](docs/sdd/flows/explorar-portfolio.md).
+O [vercel.json da raiz](vercel.json) define o build estático e encaminha `/api/*` ao domínio de produção da API, inclusive em previews do front. O [vercel.json da API](apps/api/vercel.json) seleciona o preset NestJS. Para verificar uma publicação, abra o perfil e experimente as demonstrações conforme o [roteiro de navegação](docs/sdd/flows/explorar-portfolio.md).
 
 Para coletar visitas, habilite **Web Analytics** no painel do projeto `dallmann` antes do deploy. Após a publicação, abra o portfólio e confira a visita na aba **Analytics** do projeto. [Guia do Vercel Web Analytics](https://vercel.com/docs/analytics/quickstart)
 

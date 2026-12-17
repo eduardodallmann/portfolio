@@ -8,6 +8,7 @@ import work from '@tabler/icons/outline/briefcase.svg?raw'
 import mail from '@tabler/icons/outline/mail.svg?raw'
 import menu from '@tabler/icons/outline/menu-2.svg?raw'
 import close from '@tabler/icons/outline/x.svg?raw'
+import route from '@tabler/icons/outline/route.svg?raw'
 import signal from '@tabler/icons/outline/cell-signal-5.svg?raw'
 import battery from '@tabler/icons/outline/battery-4.svg?raw'
 import chip from '@tabler/icons/outline/device-sim.svg?raw'
@@ -40,6 +41,7 @@ export const icons = {
   nodejs,
   plus,
   react,
+  route,
   signal,
   typescript,
   up,

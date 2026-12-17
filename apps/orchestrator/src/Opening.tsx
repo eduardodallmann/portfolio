@@ -1,51 +1,12 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import type { Profile } from '@portfolio/contracts'
 import { Icon } from '@portfolio/ui-react'
+import { PhoneFrame } from './PhoneFrame'
 import { Hero } from './Hero'
 import { Navigation } from './Navigation'
 import './opening.css'
 
 const sceneQuery = '(width > 670px) and (prefers-reduced-motion: no-preference)'
-
-function localTime(now: Date) {
-  return now.toLocaleTimeString('pt-BR', {
-    hour: '2-digit',
-    minute: '2-digit',
-    hourCycle: 'h23',
-  })
-}
-
-function PhoneStatus() {
-  const [time, setTime] = useState(() => localTime(new Date()))
-
-  useEffect(() => {
-    let timer: number
-    function sync() {
-      window.clearTimeout(timer)
-      if (document.hidden) return
-      const now = new Date()
-      setTime(localTime(now))
-      timer = window.setTimeout(sync, 60_000 - (now.getTime() % 60_000))
-    }
-    sync()
-    document.addEventListener('visibilitychange', sync)
-    return () => {
-      window.clearTimeout(timer)
-      document.removeEventListener('visibilitychange', sync)
-    }
-  }, [])
-
-  return (
-    <div className="phone-status">
-      <time dateTime={time}>{time}</time>
-      <i className="phone-camera" />
-      <span className="phone-indicators">
-        <Icon name="signal" />
-        <Icon name="battery" />
-      </span>
-    </div>
-  )
-}
 
 export function Opening() {
   const [profile, setProfile] = useState<Profile>()
@@ -187,14 +148,10 @@ export function Opening() {
         </div>
         {framed && (
           <>
-            <div className="phone-device" ref={phone} inert aria-hidden="true">
-              <div className="phone-glass">
-                <PhoneStatus />
-                <Navigation preview />
-                <Hero profile={profile} failed={failed} />
-                <div className="home-indicator" />
-              </div>
-            </div>
+            <PhoneFrame className="opening-phone" ref={phone} inert aria-hidden="true">
+              <Navigation preview />
+              <Hero profile={profile} failed={failed} />
+            </PhoneFrame>
             <button type="button" className="enter-site" onClick={enter}>
               <Icon name="down" /> Entrar no site
             </button>

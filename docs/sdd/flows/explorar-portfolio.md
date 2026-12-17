@@ -1,6 +1,6 @@
 # Explorar o portfólio
 
-Com os quatro serviços ativos, o visitante abre a página inicial. O orquestrador consulta o perfil e carrega em paralelo a primeira demonstração. Cada remote consulta os próprios dados de domínio. A seleção vive na página atual e volta a Loader Balance ao recarregar.
+Com os quatro serviços ativos, o visitante abre o portfólio. O orquestrador consulta o perfil e monta cada microfront em sua linha de projeto. A distribuição e a liberação por grupo são locais. O painel de transferências consulta a API.
 
 ## Cenários de verificação manual
 
@@ -8,13 +8,13 @@ Com os quatro serviços ativos, o visitante abre a página inicial. O orquestrad
    - Acima de 670 px, confira menu, perfil e faixa dentro da janela e do celular. Role lentamente, volte ao topo e use Entrar no site. A janela deve chegar ao tamanho natural, o celular deve sair pela direita e Sobre deve seguir a faixa.
    - Repita a 670 px e com movimento reduzido no desktop. A página deve abrir diretamente no menu e no hero nos dois casos.
    - Confira nome e atuação. Baixar CV entrega um PDF. Navegue pelas seções Sobre e Experiência. Em uma tela estreita, use o menu do cabeçalho.
-2. Acione Ver projetos. Os dois cartões ficam acima do painel de Loader Balance. Confira os percentuais dos servidores.
-3. No cartão Bank Value Transfers, acione Ver demonstração. O foco vai para o painel. Confira destinatários, referências e valores em reais.
-4. Volte ao cartão Loader Balance e abra a demonstração. O painel Angular é desmontado e o tráfego aparece novamente. Uma carga atrasada de uma seleção anterior deve ser descartada.
-5. Abra as portas 4000 e 5000 diretamente. Cada página exibe seu painel consultando o endpoint correspondente.
+2. Acione Ver projetos. No desktop, confira o texto à esquerda e o celular interativo à direita em Loader Balance. A linha de Bank Value Transfers inverte as colunas. Até 670 px, cada descrição deve preceder seu microfront e as molduras desaparecem.
+3. Em Balanceamento, envie quatro visitantes a 50/50. Confira dois IPs em cada versão. Ajuste B para 100% e envie um novo IP. Aumente A para 100%, repita a visita do último IP e confira a mesma versão B, sem incremento. Selecione outro IP anterior para rever seu destino. O próximo visitante novo deve seguir para A.
+4. Na aba Segregação, selecione Bahia como origem. Habilite e desabilite Bahia e confira a passagem entre o novo recurso e a versão atual. A regra deve acompanhar as alterações imediatamente. Volte a Balanceamento e confira os contadores anteriores, inclusive após redimensionar a tela.
+5. Na linha de Bank Value Transfers, confira os destinatários, referências e valores em reais. Abra as portas 4000 e 5000 diretamente. Cada entrada oferece a mesma demonstração da montagem federada. Na rede, somente o perfil e as transferências consultam `/api`.
 6. Use Vamos conversar para chegar ao contato. O endereço abre o cliente de e-mail e Voltar ao início retorna à apresentação.
-7. Se uma consulta falhar, a tela afetada mostra a indisponibilidade. Se um remote falhar ao carregar, os cartões continuam disponíveis. Com os serviços restabelecidos, recarregar a página inicia as consultas novamente.
+7. Se a API falhar, o perfil e o painel de transferências informam a indisponibilidade. O simulador continua interativo. Uma falha de carregamento de um remote é comunicada na própria linha e o outro projeto continua acessível.
 
-Em produção, comece em [dallmann.vercel.app](https://dallmann.vercel.app). No passo 5, abra [/loader-balance/](https://dallmann.vercel.app/loader-balance/) e [/bank-value-transfers/](https://dallmann.vercel.app/bank-value-transfers/). Em cada tela, as consultas a `/api` usam a origem do front.
+Em produção, comece em [dallmann.vercel.app](https://dallmann.vercel.app). No passo 5, abra [/loader-balance/](https://dallmann.vercel.app/loader-balance/) e [/bank-value-transfers/](https://dallmann.vercel.app/bank-value-transfers/).
 
 O roteiro usa dados em memória e pode ser repetido sem operações de escrita.

@@ -4,6 +4,25 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <link rel="icon" href="data:," />
+    <style>
+      body {
+        margin: 0;
+        background: #e4e9df;
+      }
+      #root {
+        max-width: 420px;
+        margin: clamp(0px, 5vw, 56px) auto;
+        background: #f8f9f4;
+        border-radius: 20px;
+        overflow: hidden;
+      }
+      @media (max-width: 460px) {
+        #root {
+          margin: 0;
+          border-radius: 0;
+        }
+      }
+    </style>
     <title>Loader Balance</title>
   </head>
   <body>

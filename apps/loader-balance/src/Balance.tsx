@@ -1,0 +1,120 @@
+import { useId, useState } from 'react'
+import { Icon } from '@portfolio/ui-react'
+import { RouteBoard } from './RouteBoard'
+
+interface Visitor {
+  ip: string
+  version: 0 | 1
+}
+
+export function Balance() {
+  const slider = useId()
+  const [shareB, setShareB] = useState(50)
+  const [traffic, setTraffic] = useState({
+    a: 0,
+    b: 0,
+    visitors: [] as Visitor[],
+    current: 0,
+    visits: 0,
+    returning: false,
+  })
+  const visitor = traffic.visitors[traffic.current]
+
+  function newVisitor() {
+    setTraffic((previous) => {
+      const total = previous.a + previous.b + 1
+      const targetB = Math.round((total * shareB) / 100)
+      const toB = previous.b < targetB
+      const ip = `10.${Math.floor(total / 65536)}.${Math.floor(total / 256) % 256}.${total % 256}`
+      const visitor: Visitor = { ip, version: toB ? 1 : 0 }
+      return {
+        a: previous.a + Number(!toB),
+        b: previous.b + Number(toB),
+        visitors: [...previous.visitors, visitor],
+        current: previous.visitors.length,
+        visits: previous.visits + 1,
+        returning: false,
+      }
+    })
+  }
+
+  function revisit(index: number) {
+    setTraffic((previous) => ({
+      ...previous,
+      current: index,
+      visits: previous.visits + 1,
+      returning: true,
+    }))
+  }
+
+  const version = visitor?.version === 0 ? 'A' : 'B'
+  return (
+    <>
+      <h3>Distribuição A/B</h3>
+      <p className="canary-intro">
+        Ajuste a divisão e envie visitantes para duas versões de uma página.
+      </p>
+      <RouteBoard
+        sourceLabel="IP simulado"
+        source={
+          visitor ? (
+            <select
+              className="canary-ip"
+              aria-label="Revisitar um IP simulado"
+              value={traffic.current}
+              onChange={(event) => revisit(Number(event.target.value))}
+            >
+              {traffic.visitors.map(({ ip }, index) => (
+                <option key={ip} value={index}>
+                  {ip}
+                </option>
+              ))}
+            </select>
+          ) : (
+            'Aguardando visita'
+          )
+        }
+        destinations={['Versão A', 'Versão B']}
+        values={[traffic.a, traffic.b]}
+        active={visitor?.version}
+        visit={traffic.visits}
+      />
+      <label className="canary-split" htmlFor={slider}>
+        <span>
+          A <b>{100 - shareB}%</b>
+        </span>
+        <span>
+          B <b>{shareB}%</b>
+        </span>
+      </label>
+      <input
+        type="range"
+        id={slider}
+        aria-label="Percentual destinado à versão B"
+        aria-valuetext={`A ${100 - shareB}%, B ${shareB}%`}
+        min="0"
+        max="100"
+        value={shareB}
+        onChange={(event) => setShareB(Number(event.target.value))}
+      />
+      <button type="button" className="canary-send" onClick={newVisitor}>
+        <Icon name="plus" /> Novo visitante
+      </button>
+      <button
+        type="button"
+        className="canary-repeat"
+        onClick={() => revisit(traffic.current)}
+        disabled={!visitor}
+      >
+        Repetir visita do mesmo IP
+      </button>
+      <p role="status" className="canary-feedback">
+        {!visitor
+          ? 'Os contadores mostram visitantes únicos.'
+          : traffic.returning
+            ? `O mesmo IP continua na versão ${version}. Contagem mantida.`
+            : `Visitante ${traffic.a + traffic.b} entrou na versão ${version}.`}
+      </p>
+    </>
+  )
+}

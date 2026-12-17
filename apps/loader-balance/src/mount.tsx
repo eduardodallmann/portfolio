@@ -1,58 +1,59 @@
-import { useEffect, useState } from 'react'
+import { useId, useState } from 'react'
 import { createRoot } from 'react-dom/client'
-import { Metric } from '@portfolio/ui-react'
-import type { Balance, Mount } from '@portfolio/contracts'
+import type { Mount } from '@portfolio/contracts'
+import { Icon } from '@portfolio/ui-react'
+import { Balance } from './Balance'
+import { Rollout } from './Rollout'
+import './canary.css'
 
-function BalancePanel() {
-  const [data, setData] = useState<Balance>()
-  const [error, setError] = useState(false)
-  useEffect(() => {
-    const controller = new AbortController()
-    async function load() {
-      const response = await fetch('/api/loader-balance', {
-        signal: controller.signal,
-      })
-      if (!response.ok) throw new Error('Falha ao carregar distribuição')
-      setData(await response.json())
-    }
-    load().catch(() => {
-      if (!controller.signal.aborted) setError(true)
-    })
-    return () => controller.abort()
-  }, [])
-  if (error) return <p role="alert">Distribuição indisponível.</p>
-  if (!data) return <p role="status">Carregando distribuição…</p>
+const tabs = ['Balanceamento', 'Segregação']
+
+function Canary() {
+  const id = useId()
+  const [selected, setSelected] = useState(0)
+
   return (
-    <section
-      aria-label="Distribuição de tráfego"
-      style={{ fontFamily: 'system-ui' }}
-    >
-      <Metric label="Requisições por minuto">
-        {data.requestsPerMinute.toLocaleString('pt-BR')}
-      </Metric>
-      {data.nodes.map((node) => (
+    <section className="canary" aria-label="Simulador Canary">
+      <div className="canary-brand">
+        <span>
+          <Icon name="route" />
+        </span>
+        Canary
+      </div>
+      <div className="canary-tabs" role="tablist" aria-label="Modo da simulação">
+        {tabs.map((tab, index) => (
+          <button
+            key={tab}
+            type="button"
+            role="tab"
+            aria-selected={selected === index}
+            id={`${id}-tab-${index}`}
+            aria-controls={`${id}-panel-${index}`}
+            tabIndex={selected === index ? 0 : -1}
+            onClick={() => setSelected(index)}
+            onKeyDown={(event) => {
+              const next = { ArrowRight: 1 - index, ArrowLeft: 1 - index, Home: 0, End: 1 }[
+                event.key
+              ]
+              if (next === undefined) return
+              event.preventDefault()
+              setSelected(next)
+              document.getElementById(`${id}-tab-${next}`)?.focus()
+            }}
+          >
+            {tab}
+          </button>
+        ))}
+      </div>
+      {[<Balance />, <Rollout />].map((panel, index) => (
         <div
-          key={node.name}
-          style={{
-            display: 'grid',
-            gridTemplateColumns: '6rem 1fr 3rem',
-            alignItems: 'center',
-            gap: 12,
-            margin: '12px 0',
-          }}
+          key={tabs[index]}
+          role="tabpanel"
+          id={`${id}-panel-${index}`}
+          aria-labelledby={`${id}-tab-${index}`}
+          hidden={selected !== index}
         >
-          <span>{node.name}</span>
-          <div style={{ height: 8, background: '#e7e9ed', borderRadius: 4 }}>
-            <div
-              style={{
-                width: node.share + '%',
-                background: '#384edc',
-                height: '100%',
-                borderRadius: 4,
-              }}
-            />
-          </div>
-          <strong>{node.share}%</strong>
+          {panel}
         </div>
       ))}
     </section>
@@ -61,6 +62,6 @@ function BalancePanel() {
 
 export const mount: Mount = async (host) => {
   const root = createRoot(host)
-  root.render(<BalancePanel />)
+  root.render(<Canary />)
   return () => root.unmount()
 }

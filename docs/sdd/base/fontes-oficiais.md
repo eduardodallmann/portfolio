@@ -31,7 +31,7 @@ Para React e NestJS, os índices acompanham a documentação corrente. Confira a
 
 ## Atualização de dependências
 
-Prefira a versão estável mais recente compatível com o restante do workspace. Consulte `pnpm outdated -r`, confira as faixas de Node.js e das dependências pares e preserve a janela de publicação do pnpm ao renovar o lockfile. Valide a instalação com `pnpm install --frozen-lockfile`, execute `pnpm typecheck` e `pnpm build` e confira a troca de microfronts no orquestrador.
+Prefira a versão estável mais recente compatível com o restante do workspace. Consulte `pnpm outdated -r`, confira as faixas de Node.js e das dependências pares e preserve a janela de publicação do pnpm ao renovar o lockfile. Valide a instalação com `pnpm install --frozen-lockfile`, execute `pnpm typecheck` e `pnpm build` e confira as duas demonstrações no orquestrador.
 
 O workspace usa TypeScript 6.0.x porque o compilador do Angular 22 exige uma versão anterior à 6.1. Revise essa faixa quando atualizar o Angular. [Compatibilidade oficial](https://angular.dev/reference/versions)
 

@@ -1,0 +1,85 @@
+.project-list {
+  margin-top: clamp(28px, 4vw, 56px);
+}
+.project-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr);
+  grid-template-areas: 'copy stage';
+  align-items: center;
+  gap: clamp(24px, 5vw, 80px);
+  padding-block: clamp(28px, 4vw, 54px);
+  border-top: 1px solid var(--line);
+}
+.project-row:nth-child(even) {
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+  grid-template-areas: 'stage copy';
+}
+.project-copy {
+  grid-area: copy;
+  max-width: 42ch;
+}
+.project-copy h3 {
+  margin: 12px 0;
+  font-size: clamp(25px, 2.8vw, 40px);
+  line-height: 1.1;
+  letter-spacing: -.045em;
+}
+.project-stage {
+  grid-area: stage;
+  display: grid;
+  place-items: center;
+  padding: clamp(18px, 3vw, 44px);
+  border-radius: 24px;
+  background:
+    radial-gradient(#abbc91 0.8px, transparent 1px) 0 0 / 12px 12px,
+    radial-gradient(ellipse at top right, #e3efca, #c9d9b3);
+}
+.project-row:nth-child(even) .project-stage {
+  background:
+    radial-gradient(#bcb4cb 0.8px, transparent 1px) 0 0 / 12px 12px,
+    linear-gradient(135deg, #e3ddee, #c9bfd9);
+}
+.project-phone {
+  width: min(100%, 376px);
+  min-width: 0;
+}
+.project-phone .phone-glass {
+  display: flex;
+  flex-direction: column;
+  min-height: 538px;
+}
+.project-phone .phone-status {
+  color: var(--paper);
+  flex: none;
+}
+.project-demo {
+  flex: 1;
+  background: #f8f9f4;
+  color: #18241f;
+}
+.project-demo > :is([role='status'], [role='alert']),
+[data-project='bank-value-transfers'] .project-demo {
+  padding: 20px;
+}
+@media (max-width: 670px) {
+  .project-row, .project-row:nth-child(even) {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: 'copy' 'stage';
+    gap: 20px;
+  }
+  .project-stage, .project-row:nth-child(even) .project-stage {
+    display: block;
+    padding: 0;
+    background: none;
+  }
+  .project-phone, .project-phone .phone-glass {
+    display: contents;
+  }
+  .project-phone :is(.phone-status, .home-indicator) {
+    display: none;
+  }
+  .project-demo {
+    border-radius: 18px;
+    overflow: hidden;
+  }
+}

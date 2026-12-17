@@ -4,7 +4,7 @@ O pnpm descobre os quatro aplicativos e os pacotes internos pelos padrões em `p
 
 O orquestrador importa `balance/mount` e `transfers/mount` sob demanda. Cada servidor remoto publica `/remoteEntry.js`. O contrato `Mount` em `packages/contracts` recebe um elemento do DOM e resolve uma função de desmontagem. Cada remote cria sua própria raiz React ou aplicação Angular. A entrada individual usa a mesma montagem da entrada federada.
 
-As telas consultam caminhos relativos sob `/api`. O servidor Vite da página aberta encaminha a consulta ao NestJS. No orquestrador, inclusive as consultas dos remotes passam pelo proxy da porta 3000. Os contratos TypeScript são compartilhados em tempo de compilação.
+O perfil e as transferências consultam caminhos relativos sob `/api`. O Loader Balance gera os dados no navegador. O servidor Vite da página aberta encaminha a consulta ao NestJS. No orquestrador, inclusive a consulta de transferências passa pelo proxy da porta 3000. Os contratos TypeScript são compartilhados em tempo de compilação.
 
 ## Produção
 
@@ -12,13 +12,15 @@ O build de deploy reúne as três entradas HTML em um único `dist/` na raiz. O 
 
 A API usa módulos ES como o NestJS 12. No desenvolvimento, o `tsc-watch` recompila a aplicação e reinicia a entrada compilada após cada build bem-sucedido.
 
-Cada entrada de página inicializa o Vercel Web Analytics com `inject()` de `@vercel/analytics`. Os módulos federados expõem apenas a montagem dos painéis. Assim, alternar a demonstração no orquestrador mantém uma única visualização da página inicial.
+Cada entrada de página inicializa o Vercel Web Analytics com `inject()` de `@vercel/analytics`. Os módulos federados expõem apenas a montagem dos painéis. As duas demonstrações convivem na mesma visualização da página inicial.
 
 A Vercel serve esse diretório estático e encaminha `/api/*` ao projeto NestJS independente, preservando o caminho. As telas usam os mesmos contratos e URLs de consulta em desenvolvimento e produção. Os nomes dos projetos, domínios e configurações de build estão no [guia de deploy](../../../README.md#deploy-na-vercel).
 
 ## Abertura do orquestrador
 
 `Opening` compõe `Navigation` e `Hero`, componentes React locais que adaptam seu layout à largura disponível por consultas de contêiner. `Hero` recebe o perfil e o estado de falha e inclui a faixa de tecnologias. O orquestrador mantém uma única consulta de perfil e uma única instância interativa do menu. A prévia do celular reutiliza os componentes com o mesmo estado de apresentação.
+
+`PhoneFrame` compartilha a moldura, o relógio local, os indicadores de status e a barra inferior entre a abertura e os projetos. A abertura controla a escala, o posicionamento e o caráter decorativo da sua réplica. Os celulares de projeto contêm os remotes interativos.
 
 A aproximação usa posicionamento sticky e transformações CSS. O progresso acompanha a rolagem nativa e as dimensões são recalculadas com `ResizeObserver` quando o conteúdo muda. A escolha de tecnologia para a abertura, a faixa e as microanimações está registrada na [ADR 0002](../adr/0002-animacoes.md).
 

@@ -10,6 +10,7 @@ export default defineConfig(({ mode }) => ({
     federation({
       name: 'balance',
       filename: 'remoteEntry.js',
+      bundleAllCSS: true,
       exposes: { './mount': './src/mount.tsx' },
       dts: false,
     }),
