@@ -1,0 +1,21 @@
+.pf-switch {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px;
+  border: 1px solid #a9afa0;
+  border-radius: 24px;
+  background: #f7f8f0;
+}
+.pf-switch button {
+  padding: 5px 11px;
+  border: 0;
+  border-radius: 20px;
+  background: transparent;
+  color: #42483a;
+  min-height: 34px;
+  font: 650 13px/1.1 'DM Sans', system-ui, sans-serif;
+  cursor: pointer;
+}
+.pf-switch button[aria-pressed='true'] { background: #313b2e; color: white; }
+.pf-switch button:focus-visible { outline: 3px solid #286aba; outline-offset: 1px; }
+.pf-switch .pf-country-code { width: 36px; padding-inline: 0; }

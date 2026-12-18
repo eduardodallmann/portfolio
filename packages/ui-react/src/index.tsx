@@ -1,3 +1,4 @@
+import './switch.css'
 import '@portfolio/ui'
 import type { IconName } from '@portfolio/ui'
 import { createElement, type ComponentProps, type ReactNode } from 'react'
@@ -61,6 +62,25 @@ export function PhoneFrame({ children, className = '', ...props }: ComponentProp
   return (
     <div {...props} className={`phone-device ${className}`}>
       {createElement('portfolio-phone-frame', null, children)}
+    </div>
+  )
+}
+
+export function CountrySelector<T extends { code: string; name: string }>({
+  countries, selected, onSelect,
+}: {
+  countries: readonly T[]
+  selected: T
+  onSelect: (country: T) => void
+}) {
+  return (
+    <div className="pf-switch" role="group" aria-label="País">
+      {countries.map(country => (
+        <button key={country.code} className="pf-country-code" type="button" title={country.name}
+          aria-label={country.name} aria-pressed={country.code === selected.code} onClick={() => onSelect(country)}>
+          {country.code}
+        </button>
+      ))}
     </div>
   )
 }

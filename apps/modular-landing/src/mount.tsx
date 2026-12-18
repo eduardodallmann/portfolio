@@ -1,7 +1,7 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { createRoot } from 'react-dom/client'
-import type { Mount } from '@portfolio/contracts'
-import { PhoneFrame } from '@portfolio/ui-react'
+import type { Mount, MountOptions } from '@portfolio/contracts'
+import { CountrySelector, PhoneFrame } from '@portfolio/ui-react'
 import { brands, getLandingPage, markets } from './content'
 import type { Brand, LandingPage } from './content'
 import './landing.css'
@@ -54,26 +54,20 @@ function Campaign({ page }: { page: LandingPage }) {
   )
 }
 
-function LandingStudio() {
+function LandingStudio({ onProjectLinkChange }: MountOptions) {
   const [brand, setBrand] = useState<Brand>(brands[0])
   const [market, setMarket] = useState<(typeof markets)[number]>(markets[0])
+  useEffect(() => { onProjectLinkChange?.(market.officialLink) }, [market, onProjectLinkChange])
   return (
     <section className="lp-studio" aria-label="Campanhas de beleza">
       <div className="lp-controls">
-        <div className="lp-switch" role="group" aria-label="Marca">
+        <div className="pf-switch" role="group" aria-label="Marca">
           {brands.map(option => (
             <button key={option.name} type="button" aria-pressed={brand === option}
               onClick={() => setBrand(option)}>{option.name}</button>
           ))}
         </div>
-        <div className="lp-switch" role="group" aria-label="País">
-          {markets.map(option => (
-            <button key={option.code} className="lp-country-code" type="button" title={option.name}
-              aria-label={option.name} aria-pressed={market === option} onClick={() => setMarket(option)}>
-              {option.code}
-            </button>
-          ))}
-        </div>
+        <CountrySelector countries={markets} selected={market} onSelect={setMarket} />
       </div>
       <PhoneFrame className="lp-phone">
         <Campaign page={getLandingPage(brand, market)} />
@@ -82,8 +76,8 @@ function LandingStudio() {
   )
 }
 
-export const mount: Mount = async (host) => {
+export const mount: Mount = async (host, options) => {
   const root = createRoot(host)
-  root.render(<LandingStudio />)
+  root.render(<LandingStudio {...options} />)
   return () => root.unmount()
 }

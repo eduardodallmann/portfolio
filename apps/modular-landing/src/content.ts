@@ -1,3 +1,4 @@
+import type { ProjectLink } from '@portfolio/contracts'
 import flor from './assets/flor.webp'
 import lua from './assets/lua.webp'
 import serum from './assets/serum.webp'
@@ -15,14 +16,27 @@ interface Market {
   name: string
   code: string
   language: 'pt-BR' | 'es-MX' | 'es-AR'
+  officialLink: ProjectLink
   city: string
   sections: readonly [Module, Module]
 }
 
 export const markets = [
-  { name: 'Brasil', code: 'BR', language: 'pt-BR', city: 'São Paulo', sections: ['botanical', 'collection'] },
-  { name: 'México', code: 'MX', language: 'es-MX', city: 'Ciudad de México', sections: ['collection', 'ritual'] },
-  { name: 'Argentina', code: 'AR', language: 'es-AR', city: 'Buenos Aires', sections: ['ritual', 'botanical'] },
+  {
+    name: 'Brasil', code: 'BR', language: 'pt-BR', city: 'São Paulo',
+    sections: ['botanical', 'collection'],
+    officialLink: { href: 'https://accounts.natura-avon.com/queroserconsultora/', label: 'Visitar a página oficial no Brasil' },
+  },
+  {
+    name: 'México', code: 'MX', language: 'es-MX', city: 'Ciudad de México',
+    sections: ['collection', 'ritual'],
+    officialLink: { href: 'https://registro.natura-avon.com/mx/quiero-ser-consultora', label: 'Visitar a página oficial no México' },
+  },
+  {
+    name: 'Argentina', code: 'AR', language: 'es-AR', city: 'Buenos Aires',
+    sections: ['ritual', 'botanical'],
+    officialLink: { href: 'https://registro.natura-avon.com/ar/quiero-ser-consultora', label: 'Visitar a página oficial na Argentina' },
+  },
 ] as const satisfies readonly Market[]
 
 interface Feature {

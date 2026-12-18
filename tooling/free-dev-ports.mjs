@@ -1,6 +1,6 @@
 import { killPortProcess } from 'kill-port-process'
 
-const frontendPorts = [3000, 4000, 5000, 5100]
+const frontendPorts = [3000, 4000, 5000, 5100, 5200]
 const apiPort = process.env.API_PORT ?? '9000'
 
 if (!/^\d+$/.test(apiPort) || Number(apiPort) < 1 || Number(apiPort) > 65535) {

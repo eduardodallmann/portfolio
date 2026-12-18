@@ -1,6 +1,6 @@
 # Landing pages para múltiplas marcas e países
 
-A entrada individual e a montagem federada exibem a mesma campanha de beleza. A seleção inicial é Forma e Brasil. Dois grupos de botões acima do aparelho controlam marca e país. Os botões BR, MX e AR exibem siglas em texto com a mesma tipografia dos botões de marca. Cada sigla tem o nome completo do país como rótulo acessível e cada botão expõe seu estado selecionado. Trocar uma escolha preserva a outra.
+A entrada individual e a montagem federada exibem a mesma campanha de beleza. A seleção inicial é Forma e Brasil. Dois grupos de botões acima do aparelho controlam marca e país. Os botões BR, MX e AR exibem siglas em texto com a mesma tipografia dos botões de marca. Cada sigla tem o nome completo do país como rótulo acessível e cada botão expõe seu estado selecionado. Trocar uma escolha preserva a outra. Cada mercado define seu link oficial. Na página do portfólio, o relato exibe esse link com ícone e o nome do país, e abre a página em outra aba. Trocar apenas a marca mantém o destino.
 
 A hero de Forma usa luz dourada e a de Prisma usa luz violeta. A identidade inclui fotografia, tipografia, título e paleta. Cada mercado define o idioma, a cidade e uma sequência de dois módulos. A tela do aparelho acomoda a hero e ambos os módulos em fluxo contínuo. Até 670 px a moldura desaparece e a campanha ocupa a largura disponível.
 

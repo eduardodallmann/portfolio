@@ -14,5 +14,14 @@ export interface Transfers {
   entries: { reference: string; recipient: string; amountCents: number }[]
 }
 
+export interface ProjectLink {
+  href: string
+  label: string
+}
+
+export interface MountOptions {
+  onProjectLinkChange?: (link: ProjectLink) => void
+}
+
 /** Each remote owns its subtree and returns a disposer to the host. */
-export type Mount = (host: HTMLElement) => Promise<() => void>
+export type Mount = (host: HTMLElement, options?: MountOptions) => Promise<() => void>

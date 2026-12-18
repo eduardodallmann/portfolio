@@ -19,6 +19,11 @@ export default defineConfig(({ mode }) => ({
           name: 'landing',
           entry: `${remoteBase(mode, 'modular-landing')}remoteEntry.js`,
         },
+        registration: {
+          type: 'module',
+          name: 'registration',
+          entry: `${remoteBase(mode, 'modular-register')}remoteEntry.js`,
+        },
         transfers: {
           type: 'module',
           name: 'transfers',

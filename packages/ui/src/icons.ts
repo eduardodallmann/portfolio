@@ -1,3 +1,5 @@
+import link from '@tabler/icons/outline/external-link.svg?raw'
+import leaf from '@tabler/icons/outline/leaf.svg?raw'
 import pix from 'simple-icons/icons/pix.svg?raw'
 import receipt from '@tabler/icons/outline/receipt.svg?raw'
 import check from '@tabler/icons/outline/check.svg?raw'
@@ -41,6 +43,8 @@ export const icons = {
   download,
   education,
   javascript,
+  leaf,
+  link,
   mail,
   menu,
   nestjs,

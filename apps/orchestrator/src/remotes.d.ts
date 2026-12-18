@@ -7,3 +7,6 @@ declare module 'transfers/mount' {
 declare module 'landing/mount' {
   export const mount: import('@portfolio/contracts').Mount
 }
+declare module 'registration/mount' {
+  export const mount: import('@portfolio/contracts').Mount
+}

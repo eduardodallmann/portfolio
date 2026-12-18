@@ -77,3 +77,13 @@
     overflow: hidden;
   }
 }
+.project-link {
+  display: inline-flex;
+  align-items: center;
+  gap: .4em;
+  margin-top: 16px;
+  color: var(--lime);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: .2em;
+}

@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
-import { PhoneFrame, SectionHeading, Tag } from '@portfolio/ui-react'
+import type { MountOptions, ProjectLink } from '@portfolio/contracts'
+import { Icon, PhoneFrame, SectionHeading, Tag } from '@portfolio/ui-react'
 import './projects.css'
 
 const projects = [
@@ -7,7 +8,7 @@ const projects = [
     id: 'loader-balance',
     wrapInPhone: true,
     title: 'Testes A/B e liberação progressiva',
-    stack: 'React',
+    stack: 'React · NestJS',
     description: [
       'Para comparar duas versões de uma página, precisávamos que cada cliente encontrasse a mesma versão quando voltasse. Ajudei a distribuir os visitantes entre A e B e a contar cada um uma única vez. Assim, quem acessava a página com mais frequência não ganhava peso extra na contagem.',
       'Também passamos a liberar funcionalidades por estado. A equipe podia começar com um grupo menor, acompanhar o que acontecia com esses clientes e decidir quando ampliar o acesso.',
@@ -18,7 +19,7 @@ const projects = [
     id: 'bank-value-transfers',
     wrapInPhone: false,
     title: 'Pix entre duas contas',
-    stack: 'Angular',
+    stack: 'Angular · Spring Boot',
     description: [
       'Trabalhei no Pix de um grande banco tradicional, desenvolvendo interfaces em Angular para os microfrontends do aplicativo. Um cuidado de segurança foi reunir destinatário, valor e saldo na tela de envio. Assim, o cliente pode perceber um engano antes de transferir, e o formulário bloqueia valores acima do saldo.',
       'Um caso que levei em conta foi o toque duplo em “Enviar Pix”. O segundo toque pode chegar antes de o comprovante aparecer. Por isso, vinculei o envio ao estado do formulário. Assim que a interface aceita a transferência, ela ignora novas tentativas de enviar pelo mesmo formulário.',
@@ -29,7 +30,7 @@ const projects = [
     id: 'modular-landing',
     wrapInPhone: false,
     title: 'Landing pages para múltiplas marcas e países',
-    stack: 'Vite · React · TypeScript',
+    stack: 'Next.js · React · SSG',
     description: [
       'Ao desenvolver landing pages para diferentes mercados, percebi que o idioma, a identidade visual e até a ordem dos argumentos de campanha variavam. Manter uma cópia por país obrigaria a equipe a repetir a mesma correção em várias páginas.',
       'Desenvolvi uma base modular que já é usada nas páginas de sete países. Para lançar uma campanha em um novo mercado, a equipe configura a identidade da marca, o conteúdo local e a ordem das seções. Uma melhoria em um componente beneficia todas as páginas que o utilizam.',
@@ -37,9 +38,22 @@ const projects = [
     ],
     load: () => import('landing/mount'),
   },
+  {
+    id: 'modular-register',
+    wrapInPhone: false,
+    title: 'Cadastro por marca e país',
+    stack: 'Remix.run · React · SSR',
+    description: [
+      'Quem se cadastra no Brasil começa pelo CPF. No México, o primeiro campo pede a CURP. Modelei o fluxo para que cada mercado use seus documentos, formatos de telefone e idioma.',
+      'Separei as etapas da sequência em que aparecem. Assim, cada marca pode reaproveitar as telas de cadastro e cada país pode mudar a ordem das perguntas ou incluir uma etapa local, como o CEP no Brasil.',
+    ],
+    load: () => import('registration/mount'),
+  },
 ]
 
-function Demo({ project }: { project: (typeof projects)[number] }) {
+type Project = (typeof projects)[number]
+
+function Demo({ project, onProjectLinkChange }: { project: Project } & MountOptions) {
   const container = useRef<HTMLDivElement>(null)
   const [status, setStatus] = useState<'loading' | 'ready' | 'failed'>('loading')
   useEffect(() => {
@@ -50,7 +64,7 @@ function Demo({ project }: { project: (typeof projects)[number] }) {
     async function open() {
       const remote = await project.load()
       if (!active) return
-      dispose = await remote.mount(target)
+      dispose = await remote.mount(target, { onProjectLinkChange })
       if (active) setStatus('ready')
       else dispose()
     }
@@ -63,7 +77,7 @@ function Demo({ project }: { project: (typeof projects)[number] }) {
       dispose?.()
       target.remove()
     }
-  }, [project])
+  }, [project, onProjectLinkChange])
   return (
     <div className="project-demo">
       {status === 'loading' && <p role="status">Carregando projeto…</p>}
@@ -73,35 +87,46 @@ function Demo({ project }: { project: (typeof projects)[number] }) {
   )
 }
 
+function ProjectRow({ project }: { project: Project }) {
+  const [link, setLink] = useState<ProjectLink>()
+  return (
+    <article
+      className="project-row"
+      data-project={project.id}
+      aria-labelledby={project.id}
+    >
+      <div className="project-copy">
+        <Tag>{project.stack}</Tag>
+        <h3 id={project.id}>{project.title}</h3>
+        {project.description.map((paragraph) => (
+          <p key={paragraph}>{paragraph}</p>
+        ))}
+        {link && (
+          <a className="project-link" href={link.href} target="_blank" rel="noopener noreferrer">
+            {link.label} <Icon name="link" />
+          </a>
+        )}
+      </div>
+      <div className="project-stage">
+        {project.wrapInPhone ? (
+          <PhoneFrame className="project-phone">
+            <Demo project={project} onProjectLinkChange={setLink} />
+          </PhoneFrame>
+        ) : (
+          <Demo project={project} onProjectLinkChange={setLink} />
+        )}
+      </div>
+    </article>
+  )
+}
+
 export function Projects() {
   return (
     <section id="projetos" className="section wrap">
       <SectionHeading label="Projetos" title="Projetos em" accent="destaque." />
       <div className="project-list">
         {projects.map((project) => (
-          <article
-            className="project-row"
-            data-project={project.id}
-            key={project.id}
-            aria-labelledby={project.id}
-          >
-            <div className="project-copy">
-              <Tag>{project.stack}</Tag>
-              <h3 id={project.id}>{project.title}</h3>
-              {project.description.map((paragraph) => (
-                <p key={paragraph}>{paragraph}</p>
-              ))}
-            </div>
-            <div className="project-stage">
-              {project.wrapInPhone ? (
-                <PhoneFrame className="project-phone">
-                  <Demo project={project} />
-                </PhoneFrame>
-              ) : (
-                <Demo project={project} />
-              )}
-            </div>
-          </article>
+          <ProjectRow project={project} key={project.id} />
         ))}
       </div>
     </section>
