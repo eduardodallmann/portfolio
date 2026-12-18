@@ -16,6 +16,8 @@ Em Projetos, cada descrição acompanha uma instância interativa do respectivo 
 
 Os textos seguem a [diretriz editorial do portfólio](../../../../../docs/sdd/base/apresentacao-dos-projetos.md). O relato das landing pages explica a variação entre mercados, a contribuição de Eduardo na composição por configuração, o uso da base nas páginas de sete países, a inclusão de novos mercados por configuração e o contrato de conteúdo para integração com CMS. A descrição dos testes A/B explica por que manter a versão por visitante, contar clientes únicos e ampliar a liberação por estado. A do Pix contextualiza sua participação em Angular e microfrontends em um grande banco tradicional e descreve a conferência antes de transferir e o uso do estado do formulário para evitar envios repetidos por toque duplo.
 
+O relato do cadastro parte da espera de quem usava dados móveis em regiões mais afastadas da América Latina. Explica como o projeto original gerava as telas no servidor, adaptava perguntas e validações por país e facilitou o cadastro de milhares de pessoas com páginas leves e etapas curtas.
+
 Cada demonstração indica o carregamento do seu módulo federado e sinaliza falha de importação ou montagem no próprio espaço. Redimensionar a página ou navegar entre as seções preserva as instâncias e o estado das simulações.
 
 ## Conteúdo provisório

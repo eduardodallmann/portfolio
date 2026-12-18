@@ -44,8 +44,9 @@ const projects = [
     title: 'Cadastro por marca e país',
     stack: 'Remix.run · React · SSR',
     description: [
-      'Quem se cadastra no Brasil começa pelo CPF. No México, o primeiro campo pede a CURP. Modelei o fluxo para que cada mercado use seus documentos, formatos de telefone e idioma.',
-      'Separei as etapas da sequência em que aparecem. Assim, cada marca pode reaproveitar as telas de cadastro e cada país pode mudar a ordem das perguntas ou incluir uma etapa local, como o CEP no Brasil.',
+      'O formulário de cadastro era pesado e demorava a abrir, especialmente para quem usava dados móveis em regiões mais afastadas da América Latina.',
+      'Ajudei a substituir o formulário longo por um cadastro em etapas curtas. Passamos a gerar cada tela no servidor para que o celular precisasse baixar menos código antes de mostrar a próxima pergunta.',
+      'Cada país passou a usar a mesma base, com liberdade para definir os textos, a ordem das perguntas e as regras para validar dados como documentos e telefones. As páginas mais leves e o preenchimento passo a passo facilitaram o cadastro de milhares de pessoas.',
     ],
     load: () => import('registration/mount'),
   },
