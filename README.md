@@ -18,7 +18,7 @@ Abra [o portfólio](http://localhost:3000) e navegue até Projetos. Os microfron
 | orchestrator | http://localhost:3000 | Perfil e apresentação das demonstrações em React |
 | loader-balance | http://localhost:4000 | Simulação local de teste A/B e liberação por estado em React |
 | bank-value-transfers | http://localhost:5000 | Simulação local de Pix entre duas contas em Angular |
-| modular-landing | http://localhost:5100 | Configurador de landing pages por marca e país em React |
+| modular-landing | http://localhost:5100 | Campanhas de beleza com composição por marca e país em React |
 | api | http://localhost:9000/api/profile | Perfil e amostras estáticas em JSON |
 
 Ao rodar `pnpm dev` na raiz, o workspace encerra os processos que estiverem escutando nas cinco portas antes de iniciar os serviços. Isso inclui processos de outros projetos. A execução individual com `pnpm --filter` deixa o gerenciamento da porta com a aplicação.

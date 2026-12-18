@@ -6,6 +6,10 @@ O orquestrador importa `balance/mount`, `transfers/mount` e `landing/mount` sob 
 
 O orquestrador consulta o perfil em `/api/profile` pelo proxy do Vite. Os três remotes mantêm os dados no navegador, em memória por montagem. No Pix, uma única aplicação Angular controla as duas contas, a transferência e a troca de perspectiva. Os contratos TypeScript são compartilhados em tempo de compilação.
 
+### Configuração dos projetos
+
+Cada entrada do catálogo em `Projects.tsx` declara seu comportamento de apresentação. O campo `wrapInPhone` define se o orquestrador envolve a demonstração na moldura compartilhada. Um remote que compõe seus próprios aparelhos ou controles externos usa montagem direta. Reserve o ID para identificação, chaves e âncoras. Ao adicionar uma variação, modele a capacidade no catálogo e faça componentes e estilos consumirem a configuração ou a estrutura resultante. Evite comparações com IDs e seletores CSS específicos de um projeto para decidir layout.
+
 ## Produção
 
 O build de deploy reúne as quatro entradas HTML em um único `dist/` na raiz. O orquestrador ocupa `/`. Os remotes ocupam `/loader-balance/`, `/bank-value-transfers/` e `/modular-landing/`, cada um com seu `remoteEntry.js`, seus chunks e sua página individual. No modo Vite `portfolio`, o host e os remotes usam caminhos relativos à raiz do mesmo domínio. A federação mantém o contrato de montagem e desmontagem.
@@ -20,7 +24,7 @@ A Vercel serve esse diretório estático e encaminha `/api/*` ao projeto NestJS 
 
 `Opening` compõe `Navigation` e `Hero`, componentes React locais que adaptam seu layout à largura disponível por consultas de contêiner. `Hero` recebe o perfil e o estado de falha e inclui a faixa de tecnologias. O orquestrador mantém uma única consulta de perfil e uma única instância interativa do menu. A prévia do celular reutiliza os componentes com o mesmo estado de apresentação.
 
-O Web Component `portfolio-phone-frame`, de `@portfolio/ui`, fornece moldura, relógio local, indicadores de status e barra inferior. O orquestrador o consome em `PhoneFrame` na abertura, na distribuição de tráfego e no configurador de landing pages. O remote Angular usa uma instância por conta Pix e controla a sobreposição dos aparelhos. A abertura controla a escala, a posição e o caráter decorativo da sua réplica.
+O Web Component `portfolio-phone-frame`, de `@portfolio/ui`, fornece moldura, relógio local, indicadores de status e barra inferior. O adaptador `PhoneFrame` de `@portfolio/ui-react` é compartilhado pela abertura, pela distribuição de tráfego e pelo remote de landing pages. Este último posiciona os seletores de marca e país acima do aparelho. O remote Angular usa uma instância por conta Pix e controla a sobreposição dos aparelhos. A abertura controla a escala, a posição e o caráter decorativo da sua réplica.
 
 A aproximação usa posicionamento sticky e transformações CSS. O progresso acompanha a rolagem nativa e as dimensões são recalculadas com `ResizeObserver` quando o conteúdo muda. A escolha de tecnologia para a abertura, a faixa e as microanimações está registrada na [ADR 0002](../adr/0002-animacoes.md).
 

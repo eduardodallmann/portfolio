@@ -1,69 +1,83 @@
 import { useState } from 'react'
 import { createRoot } from 'react-dom/client'
 import type { Mount } from '@portfolio/contracts'
-import { brands, compositions, getLandingPage, markets } from './content'
-import type { Brand, LandingPage, Market } from './content'
+import { PhoneFrame } from '@portfolio/ui-react'
+import { brands, getLandingPage, markets } from './content'
+import type { Brand, LandingPage } from './content'
 import './landing.css'
 
-function Preview({ page }: { page: LandingPage }) {
+function Feature({ content, layout }: { content: LandingPage['botanical']; layout: 'botanical' | 'collection' }) {
   return (
-    <article className="lp-preview" lang={page.language} data-theme={page.theme} aria-label={page.title}>
-      <header className="lp-masthead">
-        <strong>{page.brandName}</strong>
-        <span>{page.edition}</span>
+    <section className={`lp-feature lp-${layout}`}>
+      <div>
+        <p className="lp-label">{content.label}</p>
+        <h5>{content.title}</h5>
+        <p className="lp-description">{content.body}</p>
+      </div>
+      <img src={content.image} alt="" width="480" height="320" />
+    </section>
+  )
+}
+
+const modules = {
+  botanical: (page: LandingPage) => <Feature layout="botanical" content={page.botanical} />,
+  collection: (page: LandingPage) => <Feature layout="collection" content={page.collection} />,
+  ritual: ({ ritual }: LandingPage) => (
+    <section className="lp-ritual">
+      <p className="lp-label">{ritual.label}</p>
+      <h5>{ritual.title}</h5>
+      <ol>{ritual.steps.map(step => <li key={step}>{step}</li>)}</ol>
+    </section>
+  ),
+}
+
+function Campaign({ page }: { page: LandingPage }) {
+  return (
+    <article className="lp-page" lang={page.language} data-theme={page.brand.theme}
+      aria-label={`${page.brand.name} · ${page.city}`}>
+      <header className="lp-hero">
+        <img src={page.brand.portrait} alt="" width="880" height="586" />
+        <div className="lp-masthead">
+          <span className="lp-wordmark">{page.brand.name}</span>
+          <span>{page.city}</span>
+        </div>
+        <div className="lp-headline">
+          <p className="lp-label">{page.hero.label}</p>
+          <h4>{page.hero.title} <em>{page.hero.accent}</em></h4>
+        </div>
       </header>
-      <div className="lp-poster">
-        <div className="lp-print" aria-hidden="true" />
-        <span className="lp-date">{page.date}</span>
-        <h4>{page.title}</h4>
-      </div>
-      <div className="lp-sections">
-        {page.sections.map((section) => (
-          <section key={section.kind}>
-            <h5>{section.heading}</h5>
-            <p>{section.body}</p>
-          </section>
-        ))}
-      </div>
+      {page.sections.map(kind => {
+        const Module = modules[kind]
+        return <Module key={kind} {...page} />
+      })}
     </article>
   )
 }
 
 function LandingStudio() {
-  const [brand, setBrand] = useState<Brand>('forma')
-  const [market, setMarket] = useState<Market>('BR')
-  const [composition, setComposition] = useState(0)
-  const [titles, setTitles] = useState<Record<string, string>>({})
-  const edition = `${brand}-${market}`
-  const page = getLandingPage(brand, market, compositions[composition].sections)
-  const title = titles[edition] ?? page.title
+  const [brand, setBrand] = useState<Brand>(brands[0])
+  const [market, setMarket] = useState<(typeof markets)[number]>(markets[0])
   return (
-    <section className="lp-studio" aria-label="Configurador de landing page">
-      <fieldset>
-        <legend>Configurar página</legend>
-        <div className="lp-controls">
-          <label>Marca
-            <select value={brand} onChange={event => setBrand(event.target.value as Brand)}>
-              {Object.entries(brands).map(([id, name]) => <option key={id} value={id}>{name}</option>)}
-            </select>
-          </label>
-          <label>País
-            <select value={market} onChange={event => setMarket(event.target.value as Market)}>
-              {Object.entries(markets).map(([id, name]) => <option key={id} value={id}>{name}</option>)}
-            </select>
-          </label>
-          <label>Título da campanha
-            <input value={title} placeholder={page.title} maxLength={80}
-              onChange={event => setTitles({ ...titles, [edition]: event.target.value })} />
-          </label>
-          <label>Seções
-            <select value={composition} onChange={event => setComposition(Number(event.target.value))}>
-              {compositions.map(({ label }, index) => <option key={label} value={index}>{label}</option>)}
-            </select>
-          </label>
+    <section className="lp-studio" aria-label="Campanhas de beleza">
+      <div className="lp-controls">
+        <div className="lp-switch" role="group" aria-label="Marca">
+          {brands.map(option => (
+            <button key={option.name} type="button" aria-pressed={brand === option}
+              onClick={() => setBrand(option)}>{option.name}</button>
+          ))}
         </div>
-      </fieldset>
-      <Preview page={{ ...page, title: title.trim() || page.title }} />
+        <div className="lp-switch" role="group" aria-label="País">
+          {markets.map(option => (
+            <button key={option.language} className="lp-flag" type="button" title={option.name}
+              aria-label={option.name} aria-pressed={market === option} onClick={() => setMarket(option)}>
+              <span aria-hidden="true">{option.flag}</span>
+            </button>
+          ))}
+        </div>
+      </div>
+      <PhoneFrame className="lp-phone">
+        <Campaign page={getLandingPage(brand, market)} />
+      </PhoneFrame>
     </section>
   )
 }

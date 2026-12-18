@@ -1,11 +1,11 @@
 import { useEffect, useRef, useState } from 'react'
-import { SectionHeading, Tag } from '@portfolio/ui-react'
-import { PhoneFrame } from './PhoneFrame'
+import { PhoneFrame, SectionHeading, Tag } from '@portfolio/ui-react'
 import './projects.css'
 
 const projects = [
   {
     id: 'loader-balance',
+    wrapInPhone: true,
     title: 'Testes A/B e liberação progressiva',
     stack: 'React',
     description: [
@@ -16,6 +16,7 @@ const projects = [
   },
   {
     id: 'bank-value-transfers',
+    wrapInPhone: false,
     title: 'Pix entre duas contas',
     stack: 'Angular',
     description: [
@@ -26,6 +27,7 @@ const projects = [
   },
   {
     id: 'modular-landing',
+    wrapInPhone: false,
     title: 'Landing pages para múltiplas marcas e países',
     stack: 'Vite · React · TypeScript',
     description: [
@@ -91,12 +93,12 @@ export function Projects() {
               ))}
             </div>
             <div className="project-stage">
-              {project.id === 'bank-value-transfers' ? (
-                <Demo project={project} />
-              ) : (
+              {project.wrapInPhone ? (
                 <PhoneFrame className="project-phone">
                   <Demo project={project} />
                 </PhoneFrame>
+              ) : (
+                <Demo project={project} />
               )}
             </div>
           </article>

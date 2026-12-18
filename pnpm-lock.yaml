@@ -315,6 +315,9 @@ importers:
       '@portfolio/contracts':
         specifier: workspace:*
         version: link:../../packages/contracts
+      '@portfolio/ui-react':
+        specifier: workspace:*
+        version: link:../../packages/ui-react
       '@vercel/analytics':
         specifier: ^2.0.1
         version: 2.0.1(react@19.3.1)

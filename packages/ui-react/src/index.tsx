@@ -1,6 +1,6 @@
 import '@portfolio/ui'
 import type { IconName } from '@portfolio/ui'
-import { createElement, type ReactNode } from 'react'
+import { createElement, type ComponentProps, type ReactNode } from 'react'
 
 export function Metric({
   label,
@@ -55,4 +55,12 @@ export function SectionHeading({
 
 export function Brand({ href }: { href: string }) {
   return createElement('portfolio-brand', { href })
+}
+
+export function PhoneFrame({ children, className = '', ...props }: ComponentProps<'div'>) {
+  return (
+    <div {...props} className={`phone-device ${className}`}>
+      {createElement('portfolio-phone-frame', null, children)}
+    </div>
+  )
 }

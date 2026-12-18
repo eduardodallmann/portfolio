@@ -2,11 +2,10 @@ import { Component, CUSTOM_ELEMENTS_SCHEMA, DestroyRef, ElementRef, inject, sign
 import { IconComponent } from '@portfolio/ui-angular'
 import './pix-demo.css'
 
-const accounts = [
-  { id: 'sender', first: 'Clara', name: 'Clara Lima', initialBalance: 35000 },
-  { id: 'recipient', first: 'Miguel', name: 'Miguel Reis', initialBalance: 8000 },
-] as const
-type AccountId = (typeof accounts)[number]['id']
+const sender = { id: 'sender', first: 'Clara', name: 'Clara Lima', initialBalance: 35000, canSend: true } as const
+const recipient = { id: 'recipient', first: 'Miguel', name: 'Miguel Reis', initialBalance: 8000, canSend: false } as const
+const accounts = [sender, recipient] as const
+type Account = (typeof accounts)[number]
 
 interface Receipt {
   amount: number
@@ -31,7 +30,7 @@ function parseCents(value: string) {
 export class PixDemo {
   readonly accounts = accounts
   readonly presets = [10, 25, 50]
-  readonly active = signal<AccountId>('sender')
+  readonly active = signal<Account>(sender)
   readonly draft = signal('25,00')
   readonly error = signal('')
   readonly totalSent = signal(0)
@@ -57,21 +56,21 @@ export class PixDemo {
     this.error.set('')
   }
 
-  showAccount(id: AccountId) {
-    if (id === 'recipient' && this.receipt() && !this.delivered()) {
+  showAccount(account: Account) {
+    if (!account.canSend && this.receipt() && !this.delivered()) {
       this.deliver()
     } else {
-      this.active.set(id)
+      this.active.set(account)
     }
   }
 
   send(event: SubmitEvent, heading: HTMLElement, input: HTMLInputElement) {
     event.preventDefault()
-    if (!this.composing() || this.active() !== 'sender') return
+    if (!this.composing() || !this.active().canSend) return
     const amount = parseCents(this.draft())
     if (!Number.isSafeInteger(amount) || amount <= 0) {
       this.error.set('Informe um valor positivo com até duas casas decimais.')
-    } else if (amount > accounts[0].initialBalance - this.totalSent()) {
+    } else if (amount > sender.initialBalance - this.totalSent()) {
       this.error.set('O valor ultrapassa o saldo da Clara.')
     } else {
       this.totalSent.update((total) => total + amount)
@@ -96,25 +95,25 @@ export class PixDemo {
     window.clearTimeout(this.deliveryTimer)
     const keepFocus = this.host.nativeElement.contains(document.activeElement)
     this.delivered.set(true)
-    this.active.set('recipient')
+    this.active.set(recipient)
     this.announcement.set('Miguel recebeu ' + this.money(payment.amount) + ' de Clara Lima.')
-    if (keepFocus) this.focusSwitch('recipient')
+    if (keepFocus) this.focusSwitch(recipient)
   }
 
   viewReceipt() {
     this.composing.set(false)
-    this.active.set('sender')
-    this.focusSwitch('sender')
+    this.active.set(sender)
+    this.focusSwitch(sender)
   }
 
   newPayment() {
-    this.active.set('sender')
+    this.active.set(sender)
     this.composing.set(true)
     this.edit('25,00')
-    this.focusSwitch('sender')
+    this.focusSwitch(sender)
   }
 
-  private focusSwitch(id: AccountId) {
-    this.host.nativeElement.querySelector<HTMLButtonElement>(`[data-account="${id}"]`)?.focus({ preventScroll: true })
+  private focusSwitch(account: Account) {
+    this.host.nativeElement.querySelector<HTMLButtonElement>(`[data-account="${account.id}"]`)?.focus({ preventScroll: true })
   }
 }

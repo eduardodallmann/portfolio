@@ -1,21 +1,21 @@
 <section class="pix-wallets" aria-label="Pix entre duas contas">
   <div class="switcher" role="group" aria-label="Escolher conta">
     @for (account of accounts; track account.id) {
-      <button type="button" [attr.data-account]="account.id" [attr.aria-pressed]="active() === account.id"
-        (click)="showAccount(account.id)">Conta de {{ account.first }}</button>
+      <button type="button" [attr.data-account]="account.id" [attr.aria-pressed]="active() === account"
+        (click)="showAccount(account)">Conta de {{ account.first }}</button>
     }
   </div>
   <div class="deck">
     @for (account of accounts; track account.id) {
-      <portfolio-phone-frame class="device" [class.front]="active() === account.id" [class.recipient]="account.id === 'recipient'">
-        <section class="screen" [inert]="active() !== account.id" [attr.aria-label]="'Carteira de ' + account.name">
+      <portfolio-phone-frame class="device" [class.front]="active() === account" [class.recipient]="!account.canSend">
+        <section class="screen" [inert]="active() !== account" [attr.aria-label]="'Carteira de ' + account.name">
           <div class="wallet-head">
             <div class="brand"><pf-icon name="pix" /> Pix</div>
             <h4 #heading tabindex="-1">{{ account.name }}</h4>
             <span class="balance-label">Saldo disponível</span>
-            <strong class="balance">{{ money(account.initialBalance + (account.id === 'sender' ? -totalSent() : totalSent())) }}</strong>
+            <strong class="balance">{{ money(account.initialBalance + (account.canSend ? -totalSent() : totalSent())) }}</strong>
           </div>
-          @if (account.id === 'sender') {
+          @if (account.canSend) {
             @if (composing()) {
               <form class="body" (submit)="send($event, heading, amount)">
                 <h5>Enviar Pix</h5>
@@ -72,9 +72,9 @@
             </div>
           }
         </section>
-        @if (active() !== account.id) {
+        @if (active() !== account) {
           <button class="bring-forward" type="button" tabindex="-1" [attr.aria-label]="'Trazer conta de ' + account.first + ' para frente'"
-            (click)="showAccount(account.id)"></button>
+            (click)="showAccount(account)"></button>
         }
       </portfolio-phone-frame>
     }

@@ -50,7 +50,7 @@
   background: #f8f9f4;
   color: #18241f;
 }
-[data-project='bank-value-transfers'] .project-demo {
+.project-stage > .project-demo {
   width: 100%;
   background: transparent;
 }

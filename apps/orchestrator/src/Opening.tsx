@@ -1,7 +1,6 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import type { Profile } from '@portfolio/contracts'
-import { Icon } from '@portfolio/ui-react'
-import { PhoneFrame } from './PhoneFrame'
+import { Icon, PhoneFrame } from '@portfolio/ui-react'
 import { Hero } from './Hero'
 import { Navigation } from './Navigation'
 import './opening.css'

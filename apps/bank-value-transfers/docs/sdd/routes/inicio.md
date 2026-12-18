@@ -1,6 +1,6 @@
 # Pix entre duas contas
 
-A entrada individual e a montagem federada apresentam a mesma interface Angular. Clara Lima começa com R$ 350,00 e Miguel Reis com R$ 80,00. Esses valores são fictícios. O estado dura até a desmontagem ou recarga da página.
+A entrada individual e a montagem federada apresentam a mesma interface Angular. Clara Lima começa com R$ 350,00 e Miguel Reis com R$ 80,00. A configuração de cada conta indica se ela envia ou recebe o Pix e determina a tela e o sentido da movimentação de saldo. Esses valores são fictícios. O estado dura até a desmontagem ou recarga da página.
 
 O visitante escolhe um valor sugerido ou digita o valor em reais, com até duas casas decimais. O envio exige um valor positivo dentro do saldo da Clara. Uma tentativa inválida exibe a correção no formulário e preserva os saldos. Um envio válido debita e credita o mesmo valor em centavos e mostra o comprovante com pagador, destinatário, data local e referência da transferência.
 

@@ -1,62 +1,92 @@
-export const brands = { forma: 'Forma', prisma: 'Prisma' }
-export const markets = { BR: 'Brasil', MX: 'México' }
+import flor from './assets/flor.webp'
+import lua from './assets/lua.webp'
+import serum from './assets/serum.webp'
+import sol from './assets/sol.webp'
 
-export type Brand = keyof typeof brands
-export type Market = keyof typeof markets
-type Section = 'program' | 'visit'
+export const brands = [
+  { name: 'Forma', theme: 'solar', portrait: sol },
+  { name: 'Prisma', theme: 'lunar', portrait: lua },
+] as const
 
-export interface LandingPage {
-  brandName: string
-  theme: Brand
-  language: string
-  edition: string
+export type Brand = (typeof brands)[number]
+type Module = 'botanical' | 'collection' | 'ritual'
+
+interface Market {
+  name: string
+  flag: string
+  language: 'pt-BR' | 'es-MX' | 'es-AR'
+  city: string
+  sections: readonly [Module, Module]
+}
+
+export const markets = [
+  { name: 'Brasil', flag: '🇧🇷', language: 'pt-BR', city: 'São Paulo', sections: ['botanical', 'collection'] },
+  { name: 'México', flag: '🇲🇽', language: 'es-MX', city: 'Ciudad de México', sections: ['collection', 'ritual'] },
+  { name: 'Argentina', flag: '🇦🇷', language: 'es-AR', city: 'Buenos Aires', sections: ['ritual', 'botanical'] },
+] as const satisfies readonly Market[]
+
+interface Feature {
+  label: string
   title: string
-  date: string
-  sections: { kind: Section; heading: string; body: string }[]
+  body: string
+  image: string
 }
 
-export const compositions = [
-  { label: 'Programa e visita', sections: ['program', 'visit'] },
-  { label: 'Visita e programa', sections: ['visit', 'program'] },
-  { label: 'Somente programa', sections: ['program'] },
-] as const satisfies { label: string; sections: readonly Section[] }[]
+interface Copy {
+  hero: Record<Brand['theme'], { label: string; title: string; accent: string }>
+  botanical: Feature
+  collection: Feature
+  ritual: { label: string; title: string; steps: readonly [string, string] }
+}
 
-const marketsContent = {
-  BR: {
-    language: 'pt-BR', city: 'São Paulo', date: '18–20 SET',
-    program: 'Programa', visit: 'Visite', venue: 'Galpão do Pátio · Entrada livre',
+const portuguese: Copy = {
+  hero: {
+    solar: { label: 'Coleção solar', title: 'Banho', accent: 'de luz.' },
+    lunar: { label: 'Coleção lunar', title: 'Pele ao', accent: 'luar.' },
   },
-  MX: {
-    language: 'es-MX', city: 'Ciudad de México', date: '09–11 OCT',
-    program: 'Programa', visit: 'Visítanos', venue: 'Casa del Patio · Entrada libre',
+  botanical: {
+    label: 'Botânica', title: 'Flor de laranjeira', image: flor,
+    body: 'Pétalas brancas, folhas verdes e um perfume cítrico delicado.',
+  },
+  collection: {
+    label: 'Coleção', title: 'Óleo de pétalas', image: serum,
+    body: 'Um óleo acetinado de toque leve e notas de flor de laranjeira.',
+  },
+  ritual: { label: 'Ritual de pele', title: 'Dois gestos de cuidado', steps: ['Aqueça o óleo nas mãos.', 'Massageie a pele devagar.'] },
+}
+
+const spanish: Copy = {
+  hero: {
+    solar: { label: 'Colección solar', title: 'Baño', accent: 'de luz.' },
+    lunar: { label: 'Colección lunar', title: 'Piel de', accent: 'luna.' },
+  },
+  botanical: {
+    label: 'Botánica', title: 'Flor de azahar', image: flor,
+    body: 'Pétalos blancos, hojas verdes y un delicado aroma cítrico.',
+  },
+  collection: {
+    label: 'Colección', title: 'Aceite de pétalos', image: serum,
+    body: 'Un aceite de tacto sedoso con suaves notas de azahar.',
+  },
+  ritual: { label: 'Ritual de piel', title: 'Dos gestos de cuidado', steps: ['Entibia el aceite en tus manos.', 'Masajea la piel con suavidad.'] },
+}
+
+const copyByLanguage: Record<Market['language'], Copy> = {
+  'pt-BR': portuguese,
+  'es-MX': spanish,
+  'es-AR': {
+    ...spanish,
+    ritual: { ...spanish.ritual, steps: ['Entibiá el aceite en tus manos.', 'Masajeá la piel con suavidad.'] },
   },
 }
 
-const exhibitions = {
-  forma: {
-    BR: { title: 'Matéria em movimento', program: 'Gravura em relevo e oficina de impressão manual.' },
-    MX: { title: 'Materia en movimiento', program: 'Grabado en relieve y taller de impresión manual.' },
-  },
-  prisma: {
-    BR: { title: 'Espectros de luz', program: 'Instalações de luz e laboratório aberto de cor.' },
-    MX: { title: 'Espectros de luz', program: 'Instalaciones de luz y laboratorio abierto de color.' },
-  },
-} satisfies Record<Brand, Record<Market, { title: string; program: string }>>
-
-export function getLandingPage(brand: Brand, market: Market, order: readonly Section[]): LandingPage {
-  const local = marketsContent[market]
-  const exhibition = exhibitions[brand][market]
-  const modules = {
-    program: { heading: local.program, body: exhibition.program },
-    visit: { heading: local.visit, body: local.venue },
-  }
+export function getLandingPage(brand: Brand, market: Market) {
+  const copy = copyByLanguage[market.language]
   return {
-    brandName: brands[brand],
-    theme: brand,
-    language: local.language,
-    edition: local.city,
-    title: exhibition.title,
-    date: local.date,
-    sections: order.map(kind => ({ kind, ...modules[kind] })),
+    brand, city: market.city, language: market.language,
+    hero: copy.hero[brand.theme], sections: market.sections,
+    botanical: copy.botanical, collection: copy.collection, ritual: copy.ritual,
   }
 }
+
+export type LandingPage = ReturnType<typeof getLandingPage>
