@@ -4,6 +4,9 @@ declare module 'balance/mount' {
 declare module 'transfers/mount' {
   export const mount: import('@portfolio/contracts').Mount
 }
+declare module 'emailBuilder/mount' {
+  export const mount: import('@portfolio/contracts').Mount
+}
 declare module 'landing/mount' {
   export const mount: import('@portfolio/contracts').Mount
 }

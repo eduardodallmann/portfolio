@@ -1,6 +1,6 @@
 # Portfólio de Eduardo Dallmann
 
-Portfólio frontend e fullstack com quatro projetos interativos. O orquestrador carrega cada demonstração por Module Federation. O perfil vem da API NestJS. As demonstrações de distribuição de tráfego, de Pix, de landing pages modulares e de cadastro por país funcionam inteiramente no navegador.
+Portfólio frontend e fullstack com cinco projetos interativos. O orquestrador carrega cada demonstração por Module Federation. O perfil vem da API NestJS. As demonstrações de distribuição de tráfego, de Pix, de landing pages modulares, de cadastro por país e de e-mails transacionais funcionam inteiramente no navegador.
 
 ## Rodar localmente
 
@@ -20,9 +20,10 @@ Abra [o portfólio](http://localhost:3000) e navegue até Projetos. Os microfron
 | bank-value-transfers | http://localhost:5000 | Simulação local de Pix entre duas contas em Angular |
 | modular-landing | http://localhost:5100 | Campanhas de beleza com composição por marca e país em React |
 | modular-register | http://localhost:5200 | Cadastro interativo com etapas por marca e país em React |
+| email-builder | http://localhost:5300 | Prévia de e-mails de cadastro e verificação por país em React |
 | api | http://localhost:9000/api/profile | Perfil e amostras estáticas em JSON |
 
-Ao rodar `pnpm dev` na raiz, o workspace encerra os processos que estiverem escutando nas seis portas antes de iniciar os serviços. Isso inclui processos de outros projetos. A execução individual com `pnpm --filter` deixa o gerenciamento da porta com a aplicação.
+Ao rodar `pnpm dev` na raiz, o workspace encerra os processos que estiverem escutando nas sete portas antes de iniciar os serviços. Isso inclui processos de outros projetos. A execução individual com `pnpm --filter` deixa o gerenciamento da porta com a aplicação.
 
 Para usar outra porta local, defina a variável `API_PORT` ao iniciar o workspace. A limpeza, o Nest e os proxies do Vite usam o valor de `API_PORT` (por exemplo, `API_PORT=18000 pnpm dev`). As entradas federadas usam as portas fixas indicadas na tabela e o hostname `localhost`.
 
@@ -30,10 +31,10 @@ Para usar outra porta local, defina a variável `API_PORT` ao iniciar o workspac
 
 | Comando na raiz | Resultado |
 | --- | --- |
-| `pnpm dev` | Libera as portas e inicia os seis serviços em paralelo |
+| `pnpm dev` | Libera as portas e inicia os sete serviços em paralelo |
 | `pnpm typecheck` | Verifica TypeScript e os templates Angular |
 | `pnpm build` | Gera um diretório `dist/` por aplicação |
-| `pnpm build:front` | Gera o `dist/` da raiz com o portfólio e as quatro demonstrações |
+| `pnpm build:front` | Gera o `dist/` da raiz com o portfólio e as cinco demonstrações |
 | `pnpm --filter @portfolio/loader-balance dev` | Inicia apenas o remote React |
 
 ## Deploy na Vercel

@@ -24,6 +24,11 @@ export default defineConfig(({ mode }) => ({
           name: 'registration',
           entry: `${remoteBase(mode, 'modular-register')}remoteEntry.js`,
         },
+        emailBuilder: {
+          type: 'module',
+          name: 'emailBuilder',
+          entry: `${remoteBase(mode, 'email-builder')}remoteEntry.js`,
+        },
         transfers: {
           type: 'module',
           name: 'transfers',

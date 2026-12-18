@@ -50,6 +50,18 @@ const projects = [
     ],
     load: () => import('registration/mount'),
   },
+  {
+    id: 'email-builder',
+    wrapInPhone: false,
+    title: 'E-mails transacionais para vários países',
+    stack: 'NestJS · React',
+    description: [
+      'Uma pequena correção em um e-mail de cadastro exigia editar vários arquivos HTML no S3. Cada país mantinha cópias quase idênticas da mensagem. Era fácil atualizar uma versão e deixar a mesma orientação desatualizada em outra.',
+      'Propus um serviço em NestJS que monta os e-mails com React no servidor. A aplicação informa à API o país, a variação e os dados da mensagem. Um único modelo por tipo de e-mail combina os blocos locais e preenche campos como o nome da pessoa ou o código de verificação.',
+      'Com essa estrutura, a equipe corrige um bloco uma vez e a mudança chega a todas as mensagens que o utilizam. A mesma composição gera uma prévia para que qualidade e produto possam conferir o que cada cliente vai ler antes do envio.',
+    ],
+    load: () => import('emailBuilder/mount'),
+  },
 ]
 
 type Project = (typeof projects)[number]

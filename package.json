@@ -9,7 +9,7 @@
     "dev": "node tooling/free-dev-ports.mjs && pnpm --filter \"./apps/*\" --parallel run dev",
     "build": "pnpm -r run build",
     "typecheck": "pnpm -r run typecheck",
-    "build:front": "pnpm --filter @portfolio/orchestrator build --mode portfolio --outDir ../../dist --emptyOutDir && pnpm --filter @portfolio/loader-balance build --mode portfolio --outDir ../../dist/loader-balance && pnpm --filter @portfolio/bank-value-transfers build --mode portfolio --outDir ../../dist/bank-value-transfers && pnpm --filter @portfolio/modular-landing build --mode portfolio --outDir ../../dist/modular-landing && pnpm --filter @portfolio/modular-register build --mode portfolio --outDir ../../dist/modular-register"
+    "build:front": "pnpm --filter @portfolio/orchestrator build --mode portfolio --outDir ../../dist --emptyOutDir && pnpm --filter @portfolio/loader-balance build --mode portfolio --outDir ../../dist/loader-balance && pnpm --filter @portfolio/bank-value-transfers build --mode portfolio --outDir ../../dist/bank-value-transfers && pnpm --filter @portfolio/modular-landing build --mode portfolio --outDir ../../dist/modular-landing && pnpm --filter @portfolio/modular-register build --mode portfolio --outDir ../../dist/modular-register && pnpm --filter @portfolio/email-builder build --mode portfolio --outDir ../../dist/email-builder"
   },
   "devDependencies": {
     "kill-port-process": "^5.0.0",
