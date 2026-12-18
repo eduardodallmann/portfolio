@@ -33,7 +33,7 @@
 }
 .lp-switch button[aria-pressed='true'] { background: #313b2e; color: white; }
 .lp-switch button:focus-visible { outline: 3px solid #286aba; outline-offset: 1px; }
-.lp-switch .lp-flag { padding: 4px 8px; min-width: 34px; font: 19px/1 emoji, sans-serif; }
+.lp-switch .lp-country-code { width: 36px; padding-inline: 0; }
 .lp-page {
   container-type: inline-size;
   --ink: #38271d;

@@ -13,16 +13,16 @@ type Module = 'botanical' | 'collection' | 'ritual'
 
 interface Market {
   name: string
-  flag: string
+  code: string
   language: 'pt-BR' | 'es-MX' | 'es-AR'
   city: string
   sections: readonly [Module, Module]
 }
 
 export const markets = [
-  { name: 'Brasil', flag: '🇧🇷', language: 'pt-BR', city: 'São Paulo', sections: ['botanical', 'collection'] },
-  { name: 'México', flag: '🇲🇽', language: 'es-MX', city: 'Ciudad de México', sections: ['collection', 'ritual'] },
-  { name: 'Argentina', flag: '🇦🇷', language: 'es-AR', city: 'Buenos Aires', sections: ['ritual', 'botanical'] },
+  { name: 'Brasil', code: 'BR', language: 'pt-BR', city: 'São Paulo', sections: ['botanical', 'collection'] },
+  { name: 'México', code: 'MX', language: 'es-MX', city: 'Ciudad de México', sections: ['collection', 'ritual'] },
+  { name: 'Argentina', code: 'AR', language: 'es-AR', city: 'Buenos Aires', sections: ['ritual', 'botanical'] },
 ] as const satisfies readonly Market[]
 
 interface Feature {

@@ -68,9 +68,9 @@ function LandingStudio() {
         </div>
         <div className="lp-switch" role="group" aria-label="País">
           {markets.map(option => (
-            <button key={option.language} className="lp-flag" type="button" title={option.name}
+            <button key={option.code} className="lp-country-code" type="button" title={option.name}
               aria-label={option.name} aria-pressed={market === option} onClick={() => setMarket(option)}>
-              <span aria-hidden="true">{option.flag}</span>
+              {option.code}
             </button>
           ))}
         </div>
