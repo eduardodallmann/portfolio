@@ -4,7 +4,7 @@ O pnpm descobre os sete aplicativos e os pacotes internos pelos padrões em `pnp
 
 O orquestrador importa `balance/mount`, `transfers/mount`, `landing/mount`, `registration/mount` e `emailBuilder/mount` sob demanda. Cada servidor remoto publica `/remoteEntry.js`. O contrato `Mount` em `packages/contracts` recebe um elemento do DOM e resolve uma função de desmontagem. Cada remote cria sua própria raiz React ou aplicação Angular. A entrada individual usa a mesma montagem da entrada federada. O segundo argumento opcional de `Mount` permite que o remote informe um `ProjectLink` ao host. A landing page informa o link oficial na montagem e ao selecionar um país. O orquestrador o exibe no relato da mesma linha.
 
-O orquestrador consulta o perfil em `/api/profile` pelo proxy do Vite. Os cinco remotes mantêm os dados no navegador, em memória por montagem. No Pix, uma única aplicação Angular controla as duas contas, a transferência e a troca de perspectiva. Os contratos TypeScript são compartilhados em tempo de compilação.
+O build do orquestrador consulta `GET /api/profile` por HTTP. A partir da mesma resposta validada, gera o HTML inicial com React e o currículo com PDFKit. O navegador hidrata o HTML com os dados de apresentação embutidos. Em desenvolvimento, o servidor Vite consulta a API ao entregar a página e ao servir o currículo. A decisão está registrada na [ADR 0003](../adr/0003-perfil-estatico.md). Os cinco remotes mantêm os dados no navegador, em memória por montagem. No Pix, uma única aplicação Angular controla as duas contas, a transferência e a troca de perspectiva. Os contratos TypeScript são compartilhados em tempo de compilação.
 
 ### Configuração dos projetos
 
@@ -18,11 +18,11 @@ A API usa módulos ES como o NestJS 12. No desenvolvimento, o `tsc-watch` recomp
 
 Cada entrada de página inicializa o Vercel Web Analytics com `inject()` de `@vercel/analytics`. Os módulos federados expõem apenas a montagem dos painéis. As cinco demonstrações convivem na mesma visualização da página inicial.
 
-A Vercel serve esse diretório estático e encaminha `/api/*` ao projeto NestJS independente, preservando o caminho. As telas usam os mesmos contratos e URLs de consulta em desenvolvimento e produção. Os nomes dos projetos, domínios e configurações de build estão no [guia de deploy](../../../README.md#deploy-na-vercel).
+A Vercel serve esse diretório estático e encaminha `/api/*` ao projeto NestJS independente, preservando o caminho. A origem da API usada para gerar o site pode ser configurada em cada ambiente. Os nomes dos projetos, domínios e configurações de build estão no [guia de deploy](../../../README.md#deploy-na-vercel).
 
 ## Abertura do orquestrador
 
-`Opening` compõe `Navigation` e `Hero`, componentes React locais que adaptam seu layout à largura disponível por consultas de contêiner. `Hero` recebe o perfil e o estado de falha e inclui a faixa de tecnologias. O orquestrador mantém uma única consulta de perfil e uma única instância interativa do menu. A prévia do celular reutiliza os componentes com o mesmo estado de apresentação.
+`Opening` compõe `Navigation` e `Hero`, componentes React locais que adaptam seu layout à largura disponível por consultas de contêiner. `Hero` recebe o perfil e inclui a faixa de tecnologias. O orquestrador mantém uma única instância interativa do menu. A prévia do celular reutiliza os componentes com o mesmo estado de apresentação.
 
 O Web Component `portfolio-phone-frame`, de `@portfolio/ui`, fornece moldura, relógio local, indicadores de status e barra inferior. O adaptador `PhoneFrame` de `@portfolio/ui-react` é compartilhado pela abertura, pela distribuição de tráfego, pelas landing pages, pelo cadastro e pelos e-mails. Os três últimos usam o mesmo seletor de países acima do aparelho. A landing page também oferece a escolha da marca. A prévia de e-mails permite alternar entre cadastro com sucesso e OTP. O remote Angular usa uma instância por conta Pix e controla a sobreposição dos aparelhos. A abertura controla a escala, a posição e o caráter decorativo da sua réplica.
 

@@ -1,7 +1,8 @@
 import './switch.css'
-import '@portfolio/ui'
 import type { IconName } from '@portfolio/ui'
 import { createElement, type ComponentProps, type ReactNode } from 'react'
+
+if (!import.meta.env.SSR) await import('@portfolio/ui')
 
 export function Metric({
   label,

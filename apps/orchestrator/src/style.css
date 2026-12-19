@@ -597,3 +597,42 @@ footer#contato {
     transform: translateX(-100%);
   }
 }
+.contact-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px 24px;
+}
+.contact-links a:not(.pf-action) {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.job summary {
+  display: block;
+  cursor: pointer;
+  border-radius: 16px;
+}
+.job summary::-webkit-details-marker,
+.job .when-open,
+.job[open] .when-closed {
+  display: none;
+}
+.job[open] .when-open {
+  display: inline;
+}
+.job summary:hover { --card-border: #82936c; }
+.job-toggle {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--lime);
+  margin-top: 20px;
+}
+.job[open] .job-toggle portfolio-icon { transform: rotate(180deg); }
+.job-details {
+  padding: 20px clamp(20px, 3vw, 36px);
+  line-height: 1.6;
+}
+.job-details h4 { margin: 12px 0 0; }
+.job-details ul { padding-inline-start: 20px; }
+.job-details li { margin-bottom: 8px; color: var(--muted); }

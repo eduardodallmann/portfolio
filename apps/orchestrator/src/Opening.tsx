@@ -1,5 +1,5 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
-import type { Profile } from '@portfolio/contracts'
+import type { SiteProfile } from './profile'
 import { Icon, PhoneFrame } from '@portfolio/ui-react'
 import { Hero } from './Hero'
 import { Navigation } from './Navigation'
@@ -7,24 +7,8 @@ import './opening.css'
 
 const sceneQuery = '(width > 670px) and (prefers-reduced-motion: no-preference)'
 
-export function Opening() {
-  const [profile, setProfile] = useState<Profile>()
-  const [failed, setFailed] = useState(false)
-  useEffect(() => {
-    const controller = new AbortController()
-    async function load() {
-      const response = await fetch('/api/profile', {
-        signal: controller.signal,
-      })
-      if (!response.ok) throw new Error('Perfil indisponível')
-      setProfile(await response.json())
-    }
-    load().catch(() => {
-      if (!controller.signal.aborted) setFailed(true)
-    })
-    return () => controller.abort()
-  }, [])
-  const [framed, setFramed] = useState(() => matchMedia(sceneQuery).matches)
+export function Opening({ profile }: { profile: SiteProfile }) {
+  const [framed, setFramed] = useState(false)
   const opening = useRef<HTMLDivElement>(null)
   const desktop = useRef<HTMLDivElement>(null)
   const phone = useRef<HTMLDivElement>(null)
@@ -142,14 +126,14 @@ export function Opening() {
           )}
           <div className="device-content">
             <Navigation />
-            <Hero id="conteudo" profile={profile} failed={failed} />
+            <Hero id="conteudo" profile={profile} />
           </div>
         </div>
         {framed && (
           <>
             <PhoneFrame className="opening-phone" ref={phone} inert aria-hidden="true">
               <Navigation preview />
-              <Hero profile={profile} failed={failed} />
+              <Hero profile={profile} />
             </PhoneFrame>
             <button type="button" className="enter-site" onClick={enter}>
               <Icon name="down" /> Entrar no site

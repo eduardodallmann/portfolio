@@ -9,6 +9,7 @@ O SDD descreve o comportamento vigente. Para uma mudança, leia a especificaçã
 | Inicialização, comandos e deploy | [Operação local e Vercel](../../README.md) |
 | Decisão sobre fronteiras entre frameworks | [ADR 0001](adr/0001-federacao.md) |
 | Escolha de animação para a abertura e a faixa | [ADR 0002](adr/0002-animacoes.md) |
+| Geração estática do perfil e currículo | [ADR 0003](adr/0003-perfil-estatico.md) |
 | Redação dos relatos de projeto para recrutadores | [Apresentação dos projetos](base/apresentacao-dos-projetos.md) |
 | Jornada entre perfil e projetos | [Explorar portfólio](flows/explorar-portfolio.md) |
 | Respostas HTTP | [Endpoints da API](../../apps/api/docs/sdd/endpoints/consultas.md) |

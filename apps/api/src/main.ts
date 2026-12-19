@@ -2,17 +2,13 @@ import 'reflect-metadata'
 import { Controller, Get, Module } from '@nestjs/common'
 import { NestFactory } from '@nestjs/core'
 import type { Balance, Profile, Transfers } from '@portfolio/contracts'
+import { profile } from './profile.js'
 
 @Controller('api')
 class PortfolioController {
   @Get('profile')
   profile(): Profile {
-    return {
-      name: 'Eduardo Dallmann',
-      role: 'Desenvolvedor Fullstack',
-      introduction:
-        'Construo interfaces e aplicações web que unem design, performance e uma boa experiência de uso.',
-    }
+    return profile
   }
 
   @Get('loader-balance')

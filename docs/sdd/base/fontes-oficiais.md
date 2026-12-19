@@ -6,7 +6,8 @@ Use o `llms.txt` da tecnologia afetada para localizar o guia ou a referência de
 | --- | --- | --- |
 | Vite | Configuração dos servidores, proxy de `/api`, plugins e build dos frontends. | [Vite 8](https://v8.vite.dev/llms.txt) |
 | Angular | Templates, signals, ciclo de vida de `bank-value-transfers` e projeção de conteúdo em `ui-angular`. | [Angular 22.3](https://raw.githubusercontent.com/angular/angular/22.3.x/adev/src/llms.txt) |
-| React | Efeitos no orquestrador, montagem e desmontagem dos remotes React e composição em `ui-react`. | [React](https://react.dev/llms.txt) |
+| React | Renderização estática e hidratação do perfil, montagem e desmontagem dos remotes React e composição em `ui-react`. | [React](https://react.dev/llms.txt) |
+| PDFKit | Composição, medição de texto e paginação do currículo. | [Guia de texto](https://pdfkit.org/docs/text.html) |
 | NestJS | Inicialização da API, módulos e rotas HTTP do controlador. | [NestJS](https://docs.nestjs.com/llms.txt) |
 | Vercel | Projetos do monorepo, build estático, função NestJS e encaminhamento de `/api`. | [Vercel](https://vercel.com/llms.txt) |
 | Tabler Icons | Escolher ícones de ações, navegação e indicadores da interface. | [Catálogo de ícones](https://tabler.io/icons) · [Índice `llms.txt`](https://docs.tabler.io/llms.txt) · [Documentação](https://docs.tabler.io/icons) |

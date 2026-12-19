@@ -1,3 +1,6 @@
+import html5 from 'simple-icons/icons/html5.svg?raw'
+import nextjs from 'simple-icons/icons/nextdotjs.svg?raw'
+import vite from 'simple-icons/icons/vite.svg?raw'
 import link from '@tabler/icons/outline/external-link.svg?raw'
 import leaf from '@tabler/icons/outline/leaf.svg?raw'
 import pix from 'simple-icons/icons/pix.svg?raw'
@@ -42,6 +45,9 @@ export const icons = {
   down,
   download,
   education,
+  html5,
+  nextjs,
+  vite,
   javascript,
   leaf,
   link,

@@ -1,9 +1,9 @@
-import type { Profile } from '@portfolio/contracts'
+import type { IconName } from '@portfolio/ui'
+import type { SiteProfile } from './profile'
 import { Icon } from '@portfolio/ui-react'
 
 interface HeroProps {
-  profile?: Profile
-  failed: boolean
+  profile: SiteProfile
   id?: string
 }
 
@@ -37,8 +37,8 @@ function Portrait() {
   )
 }
 
-export function Hero({ profile, failed, id }: HeroProps) {
-  const [first, ...rest] = (profile?.name ?? 'Eduardo Dallmann')
+export function Hero({ profile, id }: HeroProps) {
+  const [first, ...rest] = profile.name
     .trim()
     .split(/\s+/)
   return (
@@ -66,12 +66,10 @@ export function Hero({ profile, failed, id }: HeroProps) {
             )}
           </h1>
           <p className="hero-role">
-            {profile?.role ?? 'Desenvolvedor Fullstack'}
+            {profile.role}
           </p>
           <p className="intro">
-            {failed
-              ? 'Perfil indisponível no momento.'
-              : (profile?.introduction ?? 'Carregando perfil…')}
+            {profile.introduction}
           </p>
           <div className="hero-actions">
             <a className="pf-action pf-action-primary" href="#projetos">
@@ -88,22 +86,17 @@ export function Hero({ profile, failed, id }: HeroProps) {
         </div>
         <Portrait />
       </div>
-      <StackStrip />
+      <StackStrip technologies={profile.technologies} />
     </section>
   )
 }
 
-const stack = [
-  ['React', 'react'],
-  ['TypeScript', 'typescript'],
-  ['Node.js', 'nodejs'],
-  ['Angular', 'angular'],
-  ['NestJS', 'nestjs'],
-  ['JavaScript', 'javascript'],
-  ['CSS', 'css'],
-] as const
+const brandIcons: Record<string, IconName | undefined> = {
+  React: 'react', TypeScript: 'typescript', 'Node.js': 'nodejs', Angular: 'angular',
+  NestJS: 'nestjs', JavaScript: 'javascript', CSS: 'css', 'Next.js': 'nextjs', Vite: 'vite', HTML5: 'html5',
+}
 
-function StackStrip() {
+function StackStrip({ technologies }: Pick<SiteProfile, 'technologies'>) {
   return (
     <div className="strip">
       <div className="strip-line" aria-label="Tecnologias">
@@ -113,9 +106,9 @@ function StackStrip() {
             key={copy}
             aria-hidden={copy > 0 || undefined}
           >
-            {stack.map(([label, icon]) => (
-              <span key={icon}>
-                <Icon name={icon} />
+            {technologies.map((label) => (
+              <span key={label}>
+                <Icon name={brandIcons[label] ?? 'code'} />
                 {label}
               </span>
             ))}
