@@ -1,3 +1,4 @@
+import { useId } from 'react'
 import { formatPeriod, type SiteProfile } from './profile'
 import { Brand, Card, Icon, SectionHeading, Tag } from '@portfolio/ui-react'
 import { Opening } from './Opening'
@@ -27,6 +28,46 @@ function About({ about, education }: Pick<SiteProfile, 'about' | 'education'>) {
   )
 }
 
+function ExperienceCard({ job }: { job: SiteProfile['jobs'][number] }) {
+  const id = useId()
+  return (
+    <Card className="job">
+      <span className="job-meta"><Icon name="work" />{job.period}</span>
+      <h3>{job.company}</h3>
+      <p className="company">{job.title}</p>
+      <p className="job-desc">{job.summary}</p>
+      <span className="tags">
+        {job.stack.map(item => <Tag key={item}>{item}</Tag>)}
+      </span>
+      <button type="button" className="job-action" aria-haspopup="dialog"
+        aria-label={`Ver experiência completa em ${job.company}`}
+        {...{ commandfor: id, command: 'show-modal' }}>
+        Ver experiência completa <Icon name="arrow" />
+      </button>
+      <dialog id={id} className="job-dialog" closedby="any" aria-labelledby={id + '-title'}>
+        <header>
+          <div>
+            <h3 id={id + '-title'}>{job.company}</h3>
+            {job.assignment && <p>{job.assignment}</p>}
+          </div>
+          <form method="dialog">
+            <button className="dialog-close" aria-label="Fechar experiência"><Icon name="close" /></button>
+          </form>
+        </header>
+        <div className="job-details" tabIndex={0}>
+          {job.roles.map(role => (
+            <section key={role.start}>
+              <h4>{role.title}</h4>
+              <small>{formatPeriod(role)}</small>
+              <ul>{role.details.map(detail => <li key={detail}>{detail}</li>)}</ul>
+            </section>
+          ))}
+        </div>
+      </dialog>
+    </Card>
+  )
+}
+
 function Experience({ jobs }: Pick<SiteProfile, 'jobs'>) {
   return (
     <section id="experiencia" className="experience">
@@ -37,36 +78,7 @@ function Experience({ jobs }: Pick<SiteProfile, 'jobs'>) {
           accent="trajetória."
         />
         <div className="card-grid">
-          {jobs.map((job) => (
-            <details className="job" key={job.company}>
-              <summary>
-                <Card>
-                  <span className="job-meta"><Icon name="work" />{job.period}</span>
-                  <h3>{job.company}</h3>
-                  <p className="company">{job.title}</p>
-                  <p className="job-desc">{job.summary}</p>
-                  <span className="tags">
-                    {job.stack.map(item => <Tag key={item}>{item}</Tag>)}
-                  </span>
-                  <span className="job-toggle">
-                    <span className="when-closed">Ver experiência completa</span>
-                    <span className="when-open">Recolher experiência</span>
-                    <Icon name="down" />
-                  </span>
-                </Card>
-              </summary>
-              <div className="job-details">
-                {job.assignment && <p>{job.assignment}</p>}
-                {job.roles.map(role => (
-                  <section key={role.start}>
-                    <h4>{role.title}</h4>
-                    <small>{formatPeriod(role)}</small>
-                    <ul>{role.details.map(detail => <li key={detail}>{detail}</li>)}</ul>
-                  </section>
-                ))}
-              </div>
-            </details>
-          ))}
+          {jobs.map(job => <ExperienceCard key={job.company} job={job} />)}
         </div>
       </div>
     </section>

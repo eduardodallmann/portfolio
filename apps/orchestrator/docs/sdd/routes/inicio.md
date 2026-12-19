@@ -22,7 +22,7 @@ Cada demonstração indica o carregamento do seu módulo federado e sinaliza fal
 
 ## Perfil e currículo
 
-Sobre exibe os parágrafos de apresentação e as formações da API. A trajetória mostra as empresas com resumo de portfólio, de SysMap Solutions até Senior Sistemas. Cada cartão começa recolhido com período, cargo, resumo e tecnologias. Clique, Enter ou Espaço abrem e recolhem o histórico completo da empresa. A SysMap reúne os três cargos em um cartão com as datas e atividades de cada passagem.
+Sobre exibe os parágrafos de apresentação e as formações da API. A trajetória mostra as empresas com resumo de portfólio, de SysMap Solutions até Senior Sistemas. Cada cartão exibe período, cargo, resumo e tecnologias. Clique, Enter ou Espaço abrem o histórico em um modal centralizado sobre o fundo desfocado. A lista de atividades tem rolagem própria e o botão de fechar permanece visível. Escape, clique no fundo ou o botão de fechar retornam ao cartão na mesma posição. A SysMap reúne os três cargos em um cartão com as datas e atividades de cada passagem.
 
 O currículo usa todo o histórico da resposta, incluindo experiências anteriores à Senior Sistemas. O documento A4 organiza cabeçalho e contatos, resumo profissional, competências, experiências, formação e idiomas. Os projetos e seus relatos permanecem no catálogo do orquestrador.
 
