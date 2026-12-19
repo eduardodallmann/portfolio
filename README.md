@@ -1,6 +1,6 @@
 # Portfólio de Eduardo Dallmann
 
-Portfólio frontend e fullstack com cinco projetos interativos. O orquestrador carrega cada demonstração por Module Federation. O perfil vem da API NestJS. As demonstrações de distribuição de tráfego, de Pix, de landing pages modulares, de cadastro por país e de e-mails transacionais funcionam inteiramente no navegador.
+Portfólio frontend e fullstack com cinco projetos interativos. O orquestrador carrega cada demonstração por Module Federation. O perfil vem da API NestJS. As demonstrações de distribuição de tráfego, de Pix, de landing pages modulares, de cadastro por país e de e-mails de cadastro e verificação funcionam inteiramente no navegador.
 
 ## Rodar localmente
 

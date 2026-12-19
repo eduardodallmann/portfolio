@@ -37,13 +37,20 @@ function Otp({ copy, recipient }: { copy: MailCopy['otp']; recipient: Recipient 
 function Inbox({ market, template }: { market: Market; template: Template }) {
   const copy = messages[market.code]
   return (
-    <article className="eb-inbox" lang={market.language} aria-label={copy[template].subject}>
+    <article className="eb-inbox" tabIndex={0} lang={market.language} aria-label={copy[template].subject}>
       <header className="eb-client">
-        <div className="eb-inbox-name"><Icon name="mail" />{copy.inbox}</div>
+        <div className="eb-inbox-name">
+          <Icon name="mail" />{copy.inbox}
+        </div>
         <h4>{copy[template].subject}</h4>
         <div className="eb-sender">
           <span aria-hidden="true" className="eb-avatar">O</span>
-          <div><strong>{copy.team}</strong><small>{copy.to} {sample.name}</small></div>
+          <div className="eb-address">
+            <strong>{copy.team}</strong>
+            <span>mensagens@orla.example</span>
+            <small>{copy.to} {sample.name} &lt;clara@example.com&gt;</small>
+          </div>
+          <time dateTime="09:41">09:41</time>
         </div>
       </header>
       <div className="eb-paper">
@@ -66,7 +73,7 @@ function EmailBuilder() {
   const [market, setMarket] = useState<Market>(markets[0])
   const [template, setTemplate] = useState<Template>('registration')
   return (
-    <section className="eb-studio" aria-label="Prévia de e-mails transacionais">
+    <section className="eb-studio" aria-label="Prévia de e-mails de cadastro e verificação">
       <div className="eb-controls">
         <div className="pf-switch" role="group" aria-label="Tipo de e-mail">
           <button type="button" aria-pressed={template === 'registration'} onClick={() => setTemplate('registration')}>Cadastro com sucesso</button>
@@ -74,7 +81,7 @@ function EmailBuilder() {
         </div>
         <CountrySelector countries={markets} selected={market} onSelect={setMarket} />
       </div>
-      <PhoneFrame><Inbox market={market} template={template} /></PhoneFrame>
+      <PhoneFrame><Inbox key={market.code + template} market={market} template={template} /></PhoneFrame>
     </section>
   )
 }

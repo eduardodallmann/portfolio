@@ -16,20 +16,39 @@
 .eb-inbox {
   --ink: #682f25;
   container-type: inline-size;
+  height: 580px;
+  overflow-y: auto;
+  scrollbar-gutter: stable;
   background: #f2e8d8;
 }
-.eb-client { background: #fff; padding: 14px 18px; color: #24272a; }
+.eb-inbox:focus-visible { outline: 3px solid #286aba; outline-offset: -3px; }
+.eb-client {
+  padding: 0 18px 13px;
+  border-bottom: 1px solid #cbd3da;
+  background: #fff;
+  color: #24272a;
+}
 .eb-inbox-name {
   display: flex;
   align-items: center;
-  gap: 6px;
-  color: #5c6571;
+  gap: 8px;
+  margin-inline: -18px;
+  padding: 8px 18px;
+  border-bottom: 1px solid #d5e0e8;
+  color: #33495c;
+  background: #eaf1f6;
   font-size: 12px;
   font-weight: 600;
 }
 .eb-inbox-name portfolio-icon { font-size: 17px; }
 .eb-client h4 { margin-block: 9px; font-size: 20px; line-height: 1.15; letter-spacing: -.03em; }
-.eb-sender { display: flex; align-items: center; gap: 8px; }
+.eb-sender { display: flex; align-items: flex-start; gap: 8px; }
+.eb-address { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.eb-sender time, .eb-address span, .eb-address small {
+  color: #4f5b64;
+  font-size: 12px;
+}
+.eb-sender time { font-variant-numeric: tabular-nums; }
 .eb-avatar {
   display: grid;
   place-items: center;
@@ -42,7 +61,7 @@
 }
 .eb-sender strong, .eb-sender small { display: block; }
 .eb-sender strong { font-size: 12px; }
-.eb-sender small { color: #5c6571; font-size: 11px; }
+.eb-address span { display: block; }
 .eb-paper {
   margin: 12px;
   background: #fffaf1;
@@ -103,12 +122,13 @@
   display: grid;
   gap: 2px;
   border-top: 1px dashed #c9ad95;
-  padding: 10px 18px;
-  font-size: 12px;
-  color: var(--ink);
+  padding: 12px 18px;
+  font-size: 13px;
+  background: #f7eddf;
+  color: #46271e;
 }
 .eb-footer span { overflow-wrap: anywhere; }
 @media (max-width: 670px) {
   .eb-studio { width: 100%; }
-  .eb-inbox { display: flow-root; overflow: hidden; border-radius: 18px; }
+  .eb-inbox { border-radius: 18px; }
 }

@@ -443,7 +443,7 @@ h1 {
 .job-desc {
   margin-bottom: 22px;
 }
-footer {
+footer#contato {
   background: #1b1e18;
   border-top: 1px solid var(--line);
 }
